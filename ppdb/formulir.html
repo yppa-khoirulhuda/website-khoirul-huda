@@ -340,26 +340,78 @@ function aturUnit(){
 
 unit.addEventListener("change",aturUnit);
 
-form.addEventListener("submit",function(event){
+
+const URL_PPDB = "https://script.google.com/macros/s/AKfycbxBlpsYAtUZhp4laO2vWHKJTHfUoCadk9uLqvZiRnU5g45aUk1ifvNxj0Ab8qM3k9UwWQ/exec";
+
+form.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  if(!form.reportValidity()) return;
+  if (!form.reportValidity()) return;
 
-  const data=new FormData(form);
-  const hasil=[];
-  for(const [key,value] of data.entries()){
-    if(key==="status_tinggal" || value.trim()!==""){
+  const data = new FormData(form);
+  const hasil = [];
+
+  for (const [key, value] of data.entries()) {
+    if (value.trim() !== "") {
       hasil.push(
-        "<p><strong>"+aman(key.replaceAll("_"," "))+
-        ":</strong> "+aman(value)+"</p>"
+        "<p><strong>" +
+        aman(key.replaceAll("_", " ")) +
+        ":</strong> " + aman(value) + "</p>"
       );
     }
   }
 
-  document.getElementById("summaryContent").innerHTML=hasil.join("");
-  document.getElementById("summary").style.display="block";
-  document.getElementById("summary").scrollIntoView({behavior:"smooth"});
+  document.getElementById("summaryContent").innerHTML = hasil.join("");
+  document.getElementById("summary").style.display = "block";
+
+  let tombol = document.getElementById("kirimPPDB");
+
+  if (!tombol) {
+    tombol = document.createElement("button");
+    tombol.type = "button";
+    tombol.id = "kirimPPDB";
+    tombol.className = "btn-primary";
+    tombol.textContent = "Kirim Pendaftaran";
+    tombol.style.marginTop = "15px";
+    document.getElementById("summary").appendChild(tombol);
+  }
+
+  tombol.onclick = async function() {
+    tombol.disabled = true;
+    tombol.textContent = "Mengirim...";
+
+    try {
+      const response = await fetch(URL_PPDB, {
+        method: "POST",
+        body: data
+      });
+
+      const hasilKirim = await response.json();
+
+      if (!hasilKirim.sukses) {
+        throw new Error(hasilKirim.pesan || "Pendaftaran gagal.");
+      }
+
+      document.getElementById("summaryContent").innerHTML =
+        "<h3>Pendaftaran berhasil!</h3>" +
+        "<p>Nomor pendaftaran: <strong>" +
+        aman(hasilKirim.id_pendaftaran) +
+        "</strong></p>";
+
+      tombol.remove();
+
+    } catch (error) {
+      alert("Pendaftaran belum berhasil: " + error.message);
+      tombol.disabled = false;
+      tombol.textContent = "Kirim Pendaftaran";
+    }
+  };
+
+  document.getElementById("summary").scrollIntoView({
+    behavior: "smooth"
+  });
 });
+
 
 function aman(teks){
   return String(teks).replace(/[&<>"']/g,function(c){

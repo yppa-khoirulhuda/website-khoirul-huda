@@ -1,1 +1,312 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPDB Online | Khoirul Huda</title>
+<meta name="description" content="Penerimaan Peserta Didik Baru Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda.">
+<style>
+:root {
+  --green:#075b38;
+  --green2:#087b4c;
+  --gold:#d6ad50;
+  --cream:#f8f7ef;
+  --dark:#173d2d;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:#26352d;
+  line-height:1.6;
+  background:#fff;
+}
+a {text-decoration:none;color:inherit}
+.container {width:min(1120px,92%);margin:auto}
+header {
+  background:#fff;
+  position:sticky;top:0;z-index:20;
+  box-shadow:0 2px 12px #0000000d;
+}
+.nav {
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand {display:flex;align-items:center;gap:12px}
+.brand img {width:52px;height:52px;object-fit:contain}
+.brand strong {display:block;color:var(--green);font-size:15px}
+.brand small {display:block;color:#777;font-size:11px}
+nav {display:flex;align-items:center;gap:23px;font-size:13px}
+nav a:hover {color:var(--green2)}
+.btn {
+  display:inline-block;padding:12px 22px;border-radius:7px;
+  background:var(--gold);color:#183b29;font-weight:bold;
+  border:0;cursor:pointer;
+}
+.btn-green {background:var(--green);color:white}
+.hero {
+  background:linear-gradient(115deg,#06452c 0%,#087448 65%,#0c8050 100%);
+  color:white;padding:85px 0 90px;position:relative;overflow:hidden;
+}
+.hero:after {
+  content:"";position:absolute;width:420px;height:420px;
+  border:1px solid #ffffff25;border-radius:50%;
+  right:-100px;top:-150px;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;
+}
+.hero-content {max-width:720px;position:relative;z-index:1}
+.eyebrow {
+  color:#f3d98e;font-weight:bold;letter-spacing:2px;
+  font-size:12px;margin-bottom:17px;
+}
+.hero h1 {font-size:clamp(34px,5vw,58px);line-height:1.12;margin-bottom:20px}
+.hero h1 span {color:#f1d27d}
+.hero p {max-width:620px;color:#e4eee7;font-size:16px;margin-bottom:28px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
+.btn-outline {border:1px solid #ffffff90;color:white;background:transparent}
+.info-strip {background:var(--cream);padding:22px 0}
+.info-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.info-grid strong {display:block;color:var(--green);font-size:14px}
+.info-grid span {font-size:12px;color:#777}
+section {padding:70px 0}
+.section-title {text-align:center;margin-bottom:38px}
+.section-title small {color:#a27b27;font-weight:bold;letter-spacing:2px}
+.section-title h2 {font-size:30px;color:var(--green);margin:7px 0}
+.section-title p {color:#777;font-size:14px}
+.units {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.unit {
+  border:1px solid #e8eee9;border-radius:13px;padding:25px;
+  background:#fff;transition:.2s;
+}
+.unit:hover {transform:translateY(-4px);box-shadow:0 12px 30px #123b2412}
+.unit-icon {
+  width:48px;height:48px;border-radius:12px;
+  background:#eaf4ed;display:grid;place-items:center;
+  color:var(--green);font-size:23px;margin-bottom:15px;
+}
+.unit h3 {color:var(--green);font-size:17px;margin-bottom:7px}
+.unit p {font-size:13px;color:#777}
+.about {background:var(--cream)}
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about h2 {font-size:30px;color:var(--green);line-height:1.25;margin:10px 0 18px}
+.about p {color:#68736c;font-size:14px;margin-bottom:14px}
+.points {list-style:none;margin-top:18px}
+.points li {margin:9px 0;font-size:14px}
+.points li:before {content:"✓";color:var(--green2);font-weight:bold;margin-right:10px}
+.about-panel {
+  background:var(--green);color:white;border-radius:18px;
+  padding:35px;min-height:260px;display:flex;flex-direction:column;
+  justify-content:center;
+}
+.about-panel h3 {font-size:25px;color:#f1d27d;margin-bottom:12px}
+.about-panel p {color:#e5eee8}
+.steps {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step {text-align:center;padding:20px 12px}
+.step b {
+  width:42px;height:42px;border-radius:50%;display:grid;
+  place-items:center;background:var(--green);color:white;
+  margin:0 auto 13px;
+}
+.step h3 {font-size:15px;color:var(--green);margin-bottom:6px}
+.step p {font-size:12px;color:#777}
+.cta {
+  background:linear-gradient(110deg,#075333,#08784a);
+  color:white;text-align:center;padding:55px 20px;border-radius:18px;
+}
+.cta h2 {font-size:29px;margin-bottom:10px}
+.cta p {color:#e1eee6;margin-bottom:22px}
+footer {background:#123c2b;color:#dce9e0;padding:35px 0}
+.footer-grid {display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer strong {color:#f0d17c}
+footer p {font-size:12px;margin-top:6px;color:#c4d5ca}
+@media(max-width:760px) {
+  .nav {padding:12px 0;align-items:flex-start}
+  nav {gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:11px}
+  nav a:nth-child(2),nav a:nth-child(3) {display:none}
+  .brand img {width:42px;height:42px}
+  .brand strong {font-size:12px}
+  .brand small {font-size:9px}
+  .hero {padding:65px 0}
+  .hero p {font-size:14px}
+  .info-grid {grid-template-columns:1fr;gap:12px}
+  section {padding:52px 0}
+  .units {grid-template-columns:1fr 1fr;gap:12px}
+  .unit {padding:17px}
+  .unit h3 {font-size:14px}
+  .about-grid {grid-template-columns:1fr;gap:25px}
+  .steps {grid-template-columns:1fr 1fr}
+  .section-title h2 {font-size:25px}
+}
+@media(max-width:420px) {
+  .units {grid-template-columns:1fr}
+  .brand small {max-width:145px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#beranda" class="brand">
+      <img src="../assets/logo-pondok.png" alt="Logo Khoirul Huda"
+           onerror="this.style.display='none'">
+      <span>
+        <strong>KHOIRUL HUDA</strong>
+        <small>Yayasan Pondok Pesantren Al-Qur'an</small>
+      </span>
+    </a>
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#program">Program</a>
+      <a href="#alur">Alur PPDB</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#daftar" class="btn btn-green">Daftar Sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">PENERIMAAN PESERTA DIDIK BARU</div>
+      <h1>Membangun Generasi <span>Qur'ani</span>, Berilmu dan Berakhlak Mulia</h1>
+      <p>
+        Mari bergabung bersama keluarga besar Yayasan Pondok Pesantren
+        Al-Qur'an Khoirul Huda. Pendidikan terpadu untuk membentuk
+        generasi yang unggul, berkarakter, dan cinta Al-Qur'an.
+      </p>
+      <div class="hero-actions">
+        <a href="#daftar" class="btn">Informasi Pendaftaran</a>
+        <a href="#program" class="btn btn-outline">Lihat Program Pendidikan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="container info-grid">
+    <div><strong>LINGKUNGAN ISLAMI</strong><span>Pendidikan berlandaskan nilai Al-Qur'an</span></div>
+    <div><strong>PENDIDIKAN TERPADU</strong><span>Ilmu pengetahuan dan pembinaan akhlak</span></div>
+    <div><strong>GENERASI BERPRESTASI</strong><span>Mengembangkan potensi setiap peserta didik</span></div>
+  </div>
+</div>
+
+<section id="program">
+  <div class="container">
+    <div class="section-title">
+      <small>PROGRAM PENDIDIKAN</small>
+      <h2>Pilih Unit Pendidikan</h2>
+      <p>Kenali program pendidikan yang tersedia di Khoirul Huda.</p>
+    </div>
+    <div class="units">
+      <article class="unit">
+        <div class="unit-icon">🌱</div>
+        <h3>KB Khoirul Huda</h3>
+        <p>Pendidikan anak usia dini dengan pembiasaan karakter dan nilai Islami.</p>
+      </article>
+      <article class="unit">
+        <div class="unit-icon">📖</div>
+        <h3>MDTA Khoirul Huda</h3>
+        <p>Pendidikan diniyah untuk membangun dasar ilmu agama dan akhlak.</p>
+      </article>
+      <article class="unit">
+        <div class="unit-icon">🎓</div>
+        <h3>SMP IT Khoirul Huda</h3>
+        <p>Pendidikan menengah pertama yang memadukan ilmu umum dan agama.</p>
+      </article>
+      <article class="unit">
+        <div class="unit-icon">🏅</div>
+        <h3>SMA IT Khoirul Huda</h3>
+        <p>Pendidikan menengah atas untuk menyiapkan generasi berilmu dan mandiri.</p>
+      </article>
+      <article class="unit">
+        <div class="unit-icon">🕌</div>
+        <h3>Pondok Pesantren</h3>
+        <p>Pembinaan Al-Qur'an, ibadah, kedisiplinan, dan kehidupan santri.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="container about-grid">
+    <div>
+      <small style="color:#a27b27;font-weight:bold;letter-spacing:2px">MENGAPA KHOIRUL HUDA?</small>
+      <h2>Pendidikan, Pembinaan, dan Pembentukan Akhlak</h2>
+      <p>
+        Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda berkomitmen
+        menghadirkan pendidikan yang memadukan pembelajaran,
+        pembinaan keagamaan, dan pengembangan karakter.
+      </p>
+      <ul class="points">
+        <li>Pembiasaan nilai-nilai Al-Qur'an</li>
+        <li>Pembinaan akhlak dan kedisiplinan</li>
+        <li>Pengembangan potensi peserta didik</li>
+        <li>Lingkungan pendidikan yang Islami</li>
+      </ul>
+    </div>
+    <div class="about-panel">
+      <h3>Selamat Datang di Khoirul Huda</h3>
+      <p>
+        Bersama kita siapkan masa depan generasi yang beriman,
+        berilmu, berakhlak mulia, dan bermanfaat bagi masyarakat.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="container">
+    <div class="section-title">
+      <small>MUDAH DAN PRAKTIS</small>
+      <h2>Alur Pendaftaran</h2>
+      <p>Proses penerimaan peserta didik baru secara bertahap.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Informasi</h3><p>Pelajari program dan persyaratan pendaftaran.</p></div>
+      <div class="step"><b>2</b><h3>Isi Formulir</h3><p>Lengkapi data calon peserta didik.</p></div>
+      <div class="step"><b>3</b><h3>Verifikasi</h3><p>Panitia memeriksa data dan dokumen.</p></div>
+      <div class="step"><b>4</b><h3>Daftar Ulang</h3><p>Selesaikan proses administrasi penerimaan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="daftar">
+  <div class="container">
+    <div class="cta">
+      <h2>Siap Bergabung Bersama Kami?</h2>
+      <p>Hubungi panitia PPDB untuk mendapatkan informasi pendaftaran.</p>
+      <a class="btn" href="https://wa.me/6285196000031?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20PPDB%20Khoirul%20Huda."
+         target="_blank" rel="noopener">Hubungi Panitia PPDB</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="kontak">
+  <div class="container footer-grid">
+    <div>
+      <strong>YAYASAN PONDOK PESANTREN AL-QUR'AN KHOIRUL HUDA</strong>
+      <p>Cibadak – Margaluyu – Pangalengan – Bandung</p>
+      <p>Kabupaten Bandung, Jawa Barat</p>
+    </div>
+    <div>
+      <strong>HUBUNGI KAMI</strong>
+      <p>WhatsApp: 085196000031</p>
+      <p>Email: yppakhoirulhuda@gmail.com</p>
+      <p>www.khoirulhuda.or.id</p>
+    </div>
+  </div>
+  <div class="container" style="margin-top:25px;border-top:1px solid #ffffff25;padding-top:15px">
+    <p>© <span id="year"></span> Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda. Seluruh hak cipta dilindungi.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+

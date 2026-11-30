@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir PPDB Online - Khoirul Huda</title>
+<style>
+:root{
+  --green:#075b38;
+  --green2:#087b4c;
+  --gold:#d6ad50;
+  --bg:#f5f8f5;
+  --text:#24352b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);
+  font-family:Arial,sans-serif;color:var(--text);
+}
+header{
+  background:white;padding:15px 5%;
+  display:flex;align-items:center;gap:13px;
+  box-shadow:0 2px 12px #0001;
+}
+header img{width:48px;height:48px;object-fit:contain}
+header strong{display:block;color:var(--green);font-size:16px}
+header small{color:#777;font-size:11px}
+.container{max-width:850px;margin:30px auto;padding:0 15px}
+.intro{
+  background:linear-gradient(120deg,#075333,#087b4c);
+  color:white;padding:28px;border-radius:14px;margin-bottom:22px;
+}
+.intro h1{margin:0 0 8px;font-size:27px}
+.intro p{margin:0;color:#e3eee7;font-size:14px}
+.form-card{
+  background:white;border-radius:13px;padding:25px;
+  margin-bottom:18px;box-shadow:0 3px 15px #00000008;
+}
+.section-title{
+  color:var(--green);font-size:18px;
+  padding-bottom:12px;margin-bottom:18px;
+  border-bottom:1px solid #e6eee8;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:15px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.required{color:#c0392b}
+input,select,textarea{
+  width:100%;padding:12px;border:1px solid #d8e1da;
+  border-radius:7px;font-size:14px;background:white;
+  outline:none;font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green2);
+  box-shadow:0 0 0 3px #087b4c15;
+}
+textarea{min-height:85px;resize:vertical}
+.hint{font-size:11px;color:#777;margin-top:5px}
+.notice{
+  padding:14px;background:#f0f7f1;border-radius:8px;
+  font-size:13px;color:var(--green);margin-top:10px;
+}
+.choice{
+  border:1px solid #dce8df;border-radius:8px;
+  padding:13px;margin-bottom:10px;
+}
+.choice label{display:flex;gap:10px;align-items:center;margin:0;font-weight:normal}
+.choice input{width:auto}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+button{
+  padding:13px 22px;border:0;border-radius:7px;
+  font-weight:bold;font-size:14px;cursor:pointer;
+}
+.btn-primary{background:var(--green);color:white}
+.btn-secondary{background:#edf2ed;color:var(--green)}
+button:hover{opacity:.9}
+#summary{display:none}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .form-card{padding:18px}
+ .intro h1{font-size:23px}
+ header strong{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../assets/logo-pondok.png" alt="Logo Khoirul Huda"
+       onerror="this.style.display='none'">
+  <div>
+    <strong>YAYASAN PONDOK PESANTREN AL-QUR'AN KHOIRUL HUDA</strong>
+    <small>Cibadak – Margaluyu – Pangalengan – Bandung</small>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h1>Formulir Pendaftaran PPDB</h1>
+    <p>Penerimaan Peserta Didik Baru Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</p>
+  </div>
+
+  <form id="ppdbForm">
+
+    <div class="form-card">
+      <h2 class="section-title">A. Informasi Pendaftaran</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Tahun Pelajaran <span class="required">*</span></label>
+          <select name="tahun_pelajaran" required>
+            <option value="">Pilih tahun pelajaran</option>
+            <option value="2026/2027">2026/2027</option>
+            <option value="2027/2028" selected>2027/2028</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tanggal Pendaftaran</label>
+          <input type="text" id="tanggal" readonly>
+        </div>
+        <div class="field full">
+          <label>Unit Pendidikan <span class="required">*</span></label>
+          <select name="unit" id="unit" required>
+            <option value="">Pilih unit pendidikan</option>
+            <option value="KB Khoirul Huda">KB Khoirul Huda</option>
+            <option value="MDTA Khoirul Huda">MDTA Khoirul Huda</option>
+            <option value="SMP IT Khoirul Huda">SMP IT Khoirul Huda</option>
+            <option value="SMA IT Khoirul Huda">SMA IT Khoirul Huda</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Kelas / Tingkat yang Dituju <span class="required">*</span></label>
+          <select name="kelas" id="kelas" required>
+            <option value="">Pilih unit terlebih dahulu</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="statusMukim" class="hidden">
+        <div class="notice">
+          <strong>Pilihan Tempat Tinggal</strong><br>
+          Khusus calon siswa SMP IT dan SMA IT.
+        </div>
+        <div class="field" style="margin-top:15px">
+          <label>Status Tempat Tinggal <span class="required">*</span></label>
+          <div class="choice">
+            <label>
+              <input type="radio" name="status_tinggal" value="Mukim">
+              <span><strong>Mukim</strong><br><small>Tinggal di asrama Pondok Pesantren Khoirul Huda.</small></span>
+            </label>
+          </div>
+          <div class="choice">
+            <label>
+              <input type="radio" name="status_tinggal" value="Non Mukim">
+              <span><strong>Non Mukim</strong><br><small>Pulang pergi dari rumah masing-masing.</small></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="section-title">B. Data Calon Peserta Didik</h2>
+      <div class="grid">
+        <div class="field full">
+          <label>Nama Lengkap <span class="required">*</span></label>
+          <input name="nama" required placeholder="Sesuai dokumen resmi">
+        </div>
+        <div class="field">
+          <label>NIK <span class="required">*</span></label>
+          <input name="nik" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" required placeholder="16 digit NIK">
+        </div>
+        <div class="field">
+          <label>NISN</label>
+          <input name="nisn" inputmode="numeric" maxlength="10" placeholder="Jika sudah memiliki">
+        </div>
+        <div class="field">
+          <label>Jenis Kelamin <span class="required">*</span></label>
+          <select name="jenis_kelamin" required>
+            <option value="">Pilih</option>
+            <option>Laki-laki</option>
+            <option>Perempuan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Agama <span class="required">*</span></label>
+          <select name="agama" required>
+            <option value="">Pilih agama</option>
+            <option>Islam</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tempat Lahir <span class="required">*</span></label>
+          <input name="tempat_lahir" required>
+        </div>
+        <div class="field">
+          <label>Tanggal Lahir <span class="required">*</span></label>
+          <input type="date" name="tanggal_lahir" required>
+        </div>
+        <div class="field">
+          <label>Anak Ke-</label>
+          <input type="number" name="anak_ke" min="1">
+        </div>
+        <div class="field">
+          <label>Jumlah Saudara</label>
+          <input type="number" name="jumlah_saudara" min="0">
+        </div>
+        <div class="field full">
+          <label>Alamat Lengkap <span class="required">*</span></label>
+          <textarea name="alamat" required placeholder="Kampung, RT/RW, Desa, Kecamatan, Kabupaten"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="section-title">C. Data Orang Tua / Wali</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Nama Ayah <span class="required">*</span></label>
+          <input name="nama_ayah" required>
+        </div>
+        <div class="field">
+          <label>Pekerjaan Ayah</label>
+          <input name="pekerjaan_ayah">
+        </div>
+        <div class="field">
+          <label>Nama Ibu <span class="required">*</span></label>
+          <input name="nama_ibu" required>
+        </div>
+        <div class="field">
+          <label>Pekerjaan Ibu</label>
+          <input name="pekerjaan_ibu">
+        </div>
+        <div class="field">
+          <label>Nomor WhatsApp Orang Tua <span class="required">*</span></label>
+          <input name="whatsapp" type="tel" required placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="field">
+          <label>Nama Wali (Jika Ada)</label>
+          <input name="nama_wali">
+        </div>
+        <div class="field full">
+          <label>Alamat Orang Tua / Wali</label>
+          <textarea name="alamat_orangtua"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="section-title">D. Riwayat Pendidikan</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Asal Sekolah / Lembaga</label>
+          <input name="asal_sekolah">
+        </div>
+        <div class="field">
+          <label>Tahun Lulus / Pindah</label>
+          <input name="tahun_lulus" placeholder="Contoh: 2026">
+        </div>
+        <div class="field full">
+          <label>Alamat Asal Sekolah</label>
+          <textarea name="alamat_sekolah"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="section-title">E. Pernyataan</h2>
+      <div class="choice">
+        <label>
+          <input type="checkbox" id="persetujuan" required>
+          <span>Saya menyatakan bahwa data yang saya isi adalah benar dan dapat dipertanggungjawabkan.</span>
+        </label>
+      </div>
+      <div class="notice">
+        Setelah formulir ini selesai, data akan dikirim melalui sistem PPDB resmi yayasan setelah layanan penyimpanan diaktifkan.
+      </div>
+      <div class="actions" style="margin-top:20px">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('ppdbForm').reset();aturUnit();">Reset Formulir</button>
+        <button type="submit" class="btn-primary">Periksa Data</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-card" id="summary">
+    <h2 class="section-title">Ringkasan Data Pendaftaran</h2>
+    <div id="summaryContent"></div>
+    <button class="btn-secondary" onclick="document.getElementById('summary').style.display='none'">Kembali Edit</button>
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda
+</footer>
+
+<script>
+const unit=document.getElementById("unit");
+const kelas=document.getElementById("kelas");
+const statusMukim=document.getElementById("statusMukim");
+const form=document.getElementById("ppdbForm");
+
+document.getElementById("tanggal").value =
+  new Date().toLocaleDateString("id-ID");
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const pilihanKelas={
+  "KB Khoirul Huda":["Kelompok Bermain"],
+  "MDTA Khoirul Huda":["Kelas 1","Kelas 2","Kelas 3","Kelas 4","Kelas 5","Kelas 6"],
+  "SMP IT Khoirul Huda":["Kelas 7","Kelas 8","Kelas 9"],
+  "SMA IT Khoirul Huda":["Kelas 10","Kelas 11","Kelas 12"]
+};
+
+function aturUnit(){
+  const nilai=unit.value;
+  kelas.innerHTML='<option value="">Pilih kelas</option>';
+  (pilihanKelas[nilai]||[]).forEach(item=>{
+    const option=document.createElement("option");
+    option.value=item;
+    option.textContent=item;
+    kelas.appendChild(option);
+  });
+
+  const perluMukim =
+    nilai==="SMP IT Khoirul Huda" ||
+    nilai==="SMA IT Khoirul Huda";
+
+  statusMukim.classList.toggle("hidden",!perluMukim);
+
+  document.querySelectorAll('[name="status_tinggal"]').forEach(radio=>{
+    radio.required=perluMukim;
+    if(!perluMukim) radio.checked=false;
+  });
+}
+
+unit.addEventListener("change",aturUnit);
+
+form.addEventListener("submit",function(event){
+  event.preventDefault();
+
+  if(!form.reportValidity()) return;
+
+  const data=new FormData(form);
+  const hasil=[];
+  for(const [key,value] of data.entries()){
+    if(key==="status_tinggal" || value.trim()!==""){
+      hasil.push(
+        "<p><strong>"+aman(key.replaceAll("_"," "))+
+        ":</strong> "+aman(value)+"</p>"
+      );
+    }
+  }
+
+  document.getElementById("summaryContent").innerHTML=hasil.join("");
+  document.getElementById("summary").style.display="block";
+  document.getElementById("summary").scrollIntoView({behavior:"smooth"});
+});
+
+function aman(teks){
+  return String(teks).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+aturUnit();
+</script>
+</body>
+</html>

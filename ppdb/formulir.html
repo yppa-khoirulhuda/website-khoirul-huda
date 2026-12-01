@@ -269,8 +269,34 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px}
       </div>
     </div>
 
+
+
     <div class="form-card">
-      <h2 class="section-title">E. Pernyataan</h2>
+      <h2 class="section-title">E. Upload Dokumen Persyaratan</h2>
+      <p class="hint">Unggah dokumen dalam format PDF, JPG, JPEG, atau PNG. Ukuran maksimal 5 MB untuk setiap dokumen.</p>
+      <div class="grid">
+        <div class="field">
+          <label>Akta Kelahiran <span class="required">*</span></label>
+          <input type="file" id="dokumenAkta" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+        </div>
+        <div class="field">
+          <label>Kartu Keluarga (KK) <span class="required">*</span></label>
+          <input type="file" id="dokumenKK" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+        </div>
+        <div class="field">
+          <label>Pas Foto Terbaru <span class="required">*</span></label>
+          <input type="file" id="dokumenFoto" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+        </div>
+        <div class="field hidden" id="fieldKTP">
+          <label>KTP Orang Tua <span class="required">*</span></label>
+          <input type="file" id="dokumenKTP" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+        </div>
+      </div>
+      <div class="notice">KB dan MDTA wajib mengunggah Akta Kelahiran, KK, dan Pas Foto. SMP IT dan SMA IT wajib menambahkan KTP Orang Tua.</div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="section-title">F. Pernyataan</h2>
       <div class="choice">
         <label>
           <input type="checkbox" id="persetujuan" required>
@@ -278,7 +304,7 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px}
         </label>
       </div>
       <div class="notice">
-        Setelah formulir ini selesai, data akan dikirim melalui sistem PPDB resmi yayasan setelah layanan penyimpanan diaktifkan.
+        Pastikan seluruh data dan dokumen sudah benar sebelum mengirim pendaftaran.
       </div>
       <div class="actions" style="margin-top:20px">
         <button type="button" class="btn-secondary" onclick="document.getElementById('ppdbForm').reset();aturUnit();">Reset Formulir</button>
@@ -303,6 +329,8 @@ const unit=document.getElementById("unit");
 const kelas=document.getElementById("kelas");
 const statusMukim=document.getElementById("statusMukim");
 const form=document.getElementById("ppdbForm");
+const fieldKTP=document.getElementById("fieldKTP");
+const inputKTP=document.getElementById("dokumenKTP");
 
 document.getElementById("tanggal").value =
   new Date().toLocaleDateString("id-ID");
@@ -336,6 +364,10 @@ function aturUnit(){
     radio.required=perluMukim;
     if(!perluMukim) radio.checked=false;
   });
+
+  fieldKTP.classList.toggle("hidden", !perluMukim);
+  inputKTP.required = perluMukim;
+  if (!perluMukim) inputKTP.value = "";
 }
 
 unit.addEventListener("change",aturUnit);
@@ -343,19 +375,65 @@ unit.addEventListener("change",aturUnit);
 
 const URL_PPDB = "https://script.google.com/macros/s/AKfycbxBlpsYAtUZhp4laO2vWHKJTHfUoCadk9uLqvZiRnU5g45aUk1ifvNxj0Ab8qM3k9UwWQ/exec";
 
+function fileKeBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () => reject(new Error("Gagal membaca file: " + file.name));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function siapkanDokumen() {
+  const perluKTP = unit.value === "SMP IT Khoirul Huda" ||
+                   unit.value === "SMA IT Khoirul Huda";
+  const daftar = [
+    { id: "dokumenAkta", jenis: "Akta Kelahiran" },
+    { id: "dokumenKK", jenis: "Kartu Keluarga" },
+    { id: "dokumenFoto", jenis: "Pas Foto" }
+  ];
+  if (perluKTP) daftar.push({ id: "dokumenKTP", jenis: "KTP Orang Tua" });
+
+  const hasil = [];
+  for (const item of daftar) {
+    const input = document.getElementById(item.id);
+    const file = input.files[0];
+    if (!file) throw new Error(item.jenis + " wajib diunggah.");
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error("Ukuran " + item.jenis + " melebihi 5 MB.");
+    }
+    const tipeDiizinkan = ["application/pdf", "image/jpeg", "image/png"];
+    if (!tipeDiizinkan.includes(file.type)) {
+      throw new Error(item.jenis + " harus berupa PDF, JPG, atau PNG.");
+    }
+    hasil.push({
+      jenis_dokumen: item.jenis,
+      nama_file: file.name,
+      mime_type: file.type,
+      base64: await fileKeBase64(file)
+    });
+  }
+  return hasil;
+}
+
 form.addEventListener("submit", function(event) {
   event.preventDefault();
-
   if (!form.reportValidity()) return;
 
   const data = new FormData(form);
   const hasil = [];
 
   for (const [key, value] of data.entries()) {
-    if (value.trim() !== "") {
+    if (value instanceof File) {
+      if (value.name) {
+        hasil.push("<p><strong>" + aman(key.replaceAll("_", " ")) +
+          ":</strong> " + aman(value.name) + "</p>");
+      }
+      continue;
+    }
+    if (String(value).trim() !== "") {
       hasil.push(
-        "<p><strong>" +
-        aman(key.replaceAll("_", " ")) +
+        "<p><strong>" + aman(key.replaceAll("_", " ")) +
         ":</strong> " + aman(value) + "</p>"
       );
     }
@@ -365,7 +443,6 @@ form.addEventListener("submit", function(event) {
   document.getElementById("summary").style.display = "block";
 
   let tombol = document.getElementById("kirimPPDB");
-
   if (!tombol) {
     tombol = document.createElement("button");
     tombol.type = "button";
@@ -378,16 +455,18 @@ form.addEventListener("submit", function(event) {
 
   tombol.onclick = async function() {
     tombol.disabled = true;
-    tombol.textContent = "Mengirim...";
+    tombol.textContent = "Menyiapkan dokumen...";
 
     try {
+      const dokumen = await siapkanDokumen();
+      data.set("dokumen_json", JSON.stringify(dokumen));
+      tombol.textContent = "Mengirim pendaftaran...";
+
       const response = await fetch(URL_PPDB, {
         method: "POST",
         body: data
       });
-
       const hasilKirim = await response.json();
-
       if (!hasilKirim.sukses) {
         throw new Error(hasilKirim.pesan || "Pendaftaran gagal.");
       }
@@ -395,9 +474,8 @@ form.addEventListener("submit", function(event) {
       document.getElementById("summaryContent").innerHTML =
         "<h3>Pendaftaran berhasil!</h3>" +
         "<p>Nomor pendaftaran: <strong>" +
-        aman(hasilKirim.id_pendaftaran) +
-        "</strong></p>";
-
+        aman(hasilKirim.id_pendaftaran) + "</strong></p>" +
+        "<p>Data dan dokumen telah diterima oleh sistem PPDB.</p>";
       tombol.remove();
 
     } catch (error) {
@@ -407,11 +485,8 @@ form.addEventListener("submit", function(event) {
     }
   };
 
-  document.getElementById("summary").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("summary").scrollIntoView({ behavior: "smooth" });
 });
-
 
 function aman(teks){
   return String(teks).replace(/[&<>"']/g,function(c){

@@ -539,11 +539,16 @@ form.addEventListener("submit", function(event) {
         "\n\nMohon informasi mengenai tahapan selanjutnya. Terima kasih.";
 
       document.getElementById("kirimWhatsApp").onclick = function() {
-        if (!nomorTujuan) {
-          alert("Nomor WhatsApp orang tua tidak ditemukan.");
+        if (!nomorTujuan || nomorTujuan.length < 10 || nomorTujuan.length > 15) {
+          alert("Nomor WhatsApp orang tua tidak valid. Periksa kembali nomor yang diisi pada formulir.");
           return;
         }
-        window.open("https://wa.me/" + nomorTujuan + "?text=" + encodeURIComponent(pesanWA), "_blank");
+
+        // Buka langsung halaman pengiriman WhatsApp Web dengan nomor dan pesan.
+        const urlWhatsApp = "https://web.whatsapp.com/send?phone=" +
+          nomorTujuan + "&text=" + encodeURIComponent(pesanWA);
+
+        window.open(urlWhatsApp, "_blank");
       };
 
       document.getElementById("buktiPendaftaran").scrollIntoView({ behavior: "smooth" });

@@ -55,7 +55,14 @@ input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
 <section id="dashboardView" class="hidden">
   <div class="top">
     <div><h2>Dashboard PPDB 2027/2028</h2><div class="muted" id="adminInfo">Admin</div></div>
-    <button id="logoutButton" class="btn secondary">Keluar</button>
+<div class="actions">
+  <button id="ubahPasswordButton" class="btn gold">
+    Ganti Password
+  </button>
+  <button id="logoutButton" class="btn secondary">
+    Keluar
+  </button>
+</div>
   </div>
   <div class="grid">
     <div class="stat"><span>Total Pendaftar</span><b id="total">—</b></div>
@@ -89,6 +96,35 @@ input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
       <div class="actions"><button id="printDetailButton" class="btn gold">Cetak Formulir F4</button><button id="closeDetailButton" class="btn secondary">Tutup Detail</button></div>
     </div>
     <div id="detailContent"></div>
+  </div>
+    <div class="card section hidden" id="passwordSection">
+    <div class="top">
+      <div>
+        <h2>Ganti Password Admin</h2>
+        <div class="muted">Gunakan password baru yang kuat dan mudah Aa ingat.</div>
+      </div>
+      <button id="tutupPasswordButton" class="btn secondary">Tutup</button>
+    </div>
+
+    <form id="passwordForm">
+      <label for="passwordLama">Password Lama</label>
+      <input id="passwordLama" type="password"
+        autocomplete="current-password" required>
+
+      <label for="passwordBaru">Password Baru</label>
+      <input id="passwordBaru" type="password"
+        autocomplete="new-password" minlength="8" required>
+
+      <label for="konfirmasiPassword">Konfirmasi Password Baru</label>
+      <input id="konfirmasiPassword" type="password"
+        autocomplete="new-password" minlength="8" required>
+
+      <button id="simpanPasswordButton" class="btn full" type="submit">
+        Simpan Password Baru
+      </button>
+
+      <div id="passwordMessage" class="message"></div>
+    </form>
   </div>
   <p class="foot">Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</p>
 </section>
@@ -659,7 +695,79 @@ $("refreshButton").addEventListener("click",()=>loadPendaftar($("searchPendaftar
 $("searchPendaftar").addEventListener("keydown",e=>{if(e.key==="Enter")loadPendaftar(e.target.value);});
 $("closeDetailButton").addEventListener("click",()=>$("detailSection").classList.add("hidden"));
 $("printDetailButton").addEventListener("click",()=>{if(detailAktif)cetakFormulir(valueOf(detailAktif.pendaftar,"ID_PENDAFTAR"));});
-loadDashboard();
+$("ubahPasswordButton").addEventListener("click", () => {
+  $("passwordSection").classList.remove("hidden");
+  $("passwordSection").scrollIntoView({ behavior: "smooth" });
+});
+
+$("tutupPasswordButton").addEventListener("click", () => {
+  $("passwordSection").classList.add("hidden");
+});
+
+$("passwordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const lama = $("passwordLama").value;
+  const baru = $("passwordBaru").value;
+  const konfirmasi = $("konfirmasiPassword").value;
+  const tombol = $("simpanPasswordButton");
+
+  $("passwordMessage").className = "message";
+
+  if (baru.length < 8) {
+    showMessage(
+      $("passwordMessage"),
+      "Password baru minimal 8 karakter.",
+      "error"
+    );
+    return;
+  }
+
+  if (baru !== konfirmasi) {
+    showMessage(
+      $("passwordMessage"),
+      "Konfirmasi password baru tidak cocok.",
+      "error"
+    );
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "Menyimpan...";
+
+  try {
+    const result = await postData({
+      aksi: "ubah_password_admin",
+      token: tokenAdmin(),
+      password_lama: lama,
+      password_baru: baru
+    });
+
+    if (!result.sukses) {
+      throw new Error(result.pesan || "Password gagal diganti.");
+    }
+
+    alert("Password berhasil diganti. Silakan login kembali.");
+
+    sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");
+    sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");
+
+    $("passwordForm").reset();
+    $("passwordSection").classList.add("hidden");
+    showLogin();
+
+  } catch (error) {
+    showMessage(
+      $("passwordMessage"),
+      "Gagal mengganti password: " + error.message,
+      "error"
+    );
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "Simpan Password Baru";
+  }
+});
+  loadDashboard();
 </script>
 </body>
 </html>

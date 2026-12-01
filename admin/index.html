@@ -441,6 +441,49 @@ async function simpanVerifikasiDokumen(idDokumen, statusEl, catatanEl, tombol) {
   }
 }
 
+async function simpanDaftarUlang(idPendaftar) {
+  const jumlah = $("jumlahBayarDaftarUlang").value;
+  const keterangan = $("keteranganDaftarUlang").value;
+  const tombol = $("prosesDaftarUlangButton");
+
+  if (!jumlah || Number(jumlah) <= 0) {
+    alert("Masukkan jumlah pembayaran yang benar.");
+    return;
+  }
+
+  if (!confirm(
+    "Apakah Aa yakin ingin mencatat daftar ulang calon santri ini?"
+  )) return;
+
+  tombol.disabled = true;
+  tombol.textContent = "Memproses...";
+
+  try {
+    const result = await postData({
+      aksi: "proses_daftar_ulang_admin",
+      token: tokenAdmin(),
+      id_pendaftar: idPendaftar,
+      jumlah_bayar: jumlah,
+      keterangan: keterangan
+    });
+
+    if (!result.sukses) {
+      throw new Error(result.pesan || "Daftar ulang gagal disimpan.");
+    }
+
+    alert("Daftar ulang berhasil dicatat.");
+
+    await loadDashboard();
+    await lihatDetail(idPendaftar);
+
+  } catch (error) {
+    alert("Gagal memproses daftar ulang: " + error.message);
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "Proses Daftar Ulang";
+  }
+}
+
 function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function cetakFormulir(id){
   try{
@@ -456,6 +499,96 @@ function printFormulir(result){
   const p=result.pendaftar||{},o=result.orangTua||{},docs=result.dokumen||[];
   const fields=(obj,items)=>items.map(([label,key])=>`<tr><td>${esc(label)}</td><td>${esc(valueOf(obj,key)||"-")}</td></tr>`).join("");
   const docRows=docs.length?docs.map(d=>`<tr><td>${esc(valueOf(d,"JENIS_DOKUMEN"))}</td><td>${esc(valueOf(d,"NAMA_FILE"))}</td><td>${esc(valueOf(d,"STATUS_VERIFIKASI")||"Belum diverifikasi")}</td></tr>`).join(""):'<tr><td colspan="3">Belum ada dokumen tercatat</td></tr>';
+  
+    // Panel Proses Daftar Ulang
+    const daftarUlangBox = document.createElement("div");
+    daftarUlangBox.style.cssText =
+      "margin-top:25px;padding:20px;background:#f2f7f2;border-radius:10px;border:1px solid #dce8dd;";
+
+    const judulDaftarUlang = document.createElement("h3");
+    judulDaftarUlang.textContent = "Proses Daftar Ulang";
+    judulDaftarUlang.style.color = "var(--g)";
+    daftarUlangBox.appendChild(judulDaftarUlang);
+
+    const statusTerima = valueOf(p, "STATUS_PENDAFTARAN")
+      .trim().toLowerCase();
+
+    const statusDaftarUlang = valueOf(p, "STATUS_DAFTAR_ULANG")
+      .trim().toLowerCase();
+
+    if (statusTerima !== "diterima") {
+      const info = document.createElement("p");
+      info.textContent =
+        "Calon santri belum berstatus Diterima. Proses daftar ulang belum dapat dilakukan.";
+      info.className = "muted";
+      daftarUlangBox.appendChild(info);
+
+    } else if (statusDaftarUlang === "sudah") {
+      const info = document.createElement("p");
+      info.textContent = "DAFTAR ULANG SUDAH SELESAI";
+      info.style.cssText =
+        "font-weight:bold;color:#176236;font-size:16px;";
+      daftarUlangBox.appendChild(info);
+
+      [
+        ["Tanggal Daftar Ulang", "TANGGAL_DAFTAR_ULANG"],
+        ["Jumlah Pembayaran", "JUMLAH_BAYAR_DAFTAR_ULANG"],
+        ["Keterangan", "KETERANGAN_DAFTAR_ULANG"],
+        ["Petugas", "DIVERIFIKASI_DAFTAR_ULANG"]
+      ].forEach(([label, key]) => {
+        daftarUlangBox.appendChild(
+          makeDetailItem(label, valueOf(p, key))
+        );
+      });
+
+    } else {
+      const labelJumlah = document.createElement("label");
+      labelJumlah.textContent = "Jumlah Pembayaran (Rp)";
+
+      const inputJumlah = document.createElement("input");
+      inputJumlah.id = "jumlahBayarDaftarUlang";
+      inputJumlah.type = "number";
+      inputJumlah.min = "1";
+      inputJumlah.step = "1000";
+      inputJumlah.placeholder = "Contoh: 350000";
+      inputJumlah.value = valueOf(p, "JUMLAH_BAYAR_DAFTAR_ULANG");
+
+      const labelKeterangan = document.createElement("label");
+      labelKeterangan.textContent = "Keterangan Pembayaran";
+
+      const inputKeterangan = document.createElement("textarea");
+      inputKeterangan.id = "keteranganDaftarUlang";
+      inputKeterangan.rows = 3;
+      inputKeterangan.placeholder =
+        "Contoh: Pembayaran daftar ulang dan infak awal masuk.";
+      inputKeterangan.value =
+        valueOf(p, "KETERANGAN_DAFTAR_ULANG");
+
+      inputJumlah.style.width = "100%";
+      inputKeterangan.style.cssText =
+        "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
+
+      const tombol = document.createElement("button");
+      tombol.id = "prosesDaftarUlangButton";
+      tombol.className = "btn";
+      tombol.style.marginTop = "15px";
+      tombol.textContent = "Proses Daftar Ulang";
+
+      tombol.addEventListener("click", () => {
+        simpanDaftarUlang(id);
+      });
+
+      daftarUlangBox.append(
+        labelJumlah,
+        inputJumlah,
+        labelKeterangan,
+        inputKeterangan,
+        tombol
+      );
+    }
+
+    wrap.appendChild(daftarUlangBox);
+
   const w=window.open("","_blank");
   if(!w){alert("Izinkan pop-up untuk situs ini agar formulir dapat dicetak.");return;}
   const html=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Formulir ${esc(idSafe(valueOf(p,"ID_PENDAFTAR")))}</title>

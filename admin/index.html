@@ -3,92 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login Admin PPDB - Khoirul Huda</title>
+<title>Panel Admin PPDB - Khoirul Huda</title>
 <style>
-:root{--green:#075b38;--green2:#087b4c;--bg:#f3f7f3;--text:#24352b}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(135deg,#edf5ee,#f8f7ef);font-family:Arial,sans-serif;color:var(--text);display:flex;align-items:center;justify-content:center;padding:22px}
-.card{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:30px;box-shadow:0 12px 40px #173c2418}
-.brand{text-align:center;margin-bottom:25px}
-.brand img{width:78px;height:78px;object-fit:contain;margin-bottom:10px}
-.brand h1{font-size:18px;color:var(--green);line-height:1.4;margin:0}
-.brand p{font-size:12px;color:#718078;margin:5px 0 0}
-h2{font-size:21px;margin:0 0 7px;color:var(--green)}
-.sub{font-size:13px;color:#68766d;margin:0 0 23px}
-.field{margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-input{width:100%;padding:13px;border:1px solid #d6e1d8;border-radius:9px;font-size:15px;outline:none}
-input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #087b4c18}
-button{width:100%;border:0;border-radius:9px;padding:14px;background:var(--green);color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.65;cursor:wait}
-.message{display:none;margin-top:15px;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
-.error{display:block;background:#fff0ef;color:#a32620}
-.success{display:block;background:#edf8ef;color:#176236}
-.note{font-size:11px;color:#7b877e;text-align:center;margin-top:22px;line-height:1.5}
+:root{--g:#075b38;--g2:#087b4c;--gold:#d6ad50;--bg:#f3f7f3;--text:#24352b;--muted:#6d7b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+button,input{font:inherit}.hidden{display:none!important}
+header{background:var(--g);color:#fff;padding:15px 5%;display:flex;align-items:center;gap:13px;box-shadow:0 3px 12px #0002}
+header img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+header strong{display:block;font-size:15px}header small{color:#dce9df;font-size:11px}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px #153b2410}
+.login{max-width:440px;margin:55px auto}.brand{text-align:center;margin-bottom:24px}.brand img{width:78px;height:78px;object-fit:contain}.brand h1{font-size:17px;color:var(--g);line-height:1.4}.brand p,.muted{color:var(--muted);font-size:13px}
+h2{color:var(--g);margin:0 0 8px}label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
+.btn{border:0;border-radius:8px;padding:12px 17px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:#eaf1eb;color:var(--g)}
+.full{width:100%;margin-top:18px}.message{font-size:13px;margin-top:14px;padding:11px;border-radius:8px;display:none}.error{display:block;background:#fff0ef;color:#a32620}.ok{display:block;background:#edf8ef;color:#176236}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 14px #153b240c;border-left:4px solid var(--gold)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:29px;color:var(--g);margin-top:8px}
+.section{margin-top:22px}.unitrow{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #e8eee9;font-size:14px}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin:28px 0}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:13px 16px}.card{padding:19px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat b{font-size:24px}}
 </style>
 </head>
 <body>
-<main class="card">
+<header>
+  <img src="../assets/LOGO%20YPPA%20Khoirul%20-%20Huda%20png.png" alt="Logo Yayasan">
+  <div><strong>ADMIN PPDB KHOIRUL HUDA</strong><small>Panel Pengelolaan Penerimaan Peserta Didik Baru</small></div>
+</header>
+
+<main>
+<section id="loginView" class="card login">
   <div class="brand">
     <img src="../assets/LOGO%20YPPA%20Khoirul%20-%20Huda%20png.png" alt="Logo Yayasan">
     <h1>YAYASAN PONDOK PESANTREN<br>AL-QUR'AN KHOIRUL HUDA</h1>
     <p>Cibadak – Margaluyu – Pangalengan – Bandung</p>
   </div>
   <h2>Login Admin PPDB</h2>
-  <p class="sub">Masuk menggunakan akun admin yang telah terdaftar.</p>
+  <p class="muted">Masuk menggunakan akun admin yang telah terdaftar.</p>
   <form id="loginForm">
-    <div class="field">
-      <label for="email">Email Admin</label>
-      <input id="email" name="email" type="email" autocomplete="username" required placeholder="nama@contoh.com">
-    </div>
-    <div class="field">
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
-    </div>
-    <button id="loginButton" type="submit">Masuk ke Panel Admin</button>
-    <div id="message" class="message" role="status"></div>
+    <label for="email">Email Admin</label>
+    <input id="email" type="email" autocomplete="username" required value="yppakhoirulhuda@gmail.com">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+    <button id="loginButton" class="btn full" type="submit">Masuk ke Panel Admin</button>
+    <div id="loginMessage" class="message"></div>
   </form>
-  <p class="note">Akses khusus petugas PPDB yang berwenang.<br>Jangan bagikan password atau kode sesi kepada siapa pun.</p>
+</section>
+
+<section id="dashboardView" class="hidden">
+  <div class="top">
+    <div><h2>Dashboard PPDB 2027/2028</h2><div class="muted" id="adminInfo">Admin</div></div>
+    <button id="logoutButton" class="btn secondary">Keluar</button>
+  </div>
+  <div class="grid">
+    <div class="stat"><span>Total Pendaftar</span><b id="total">—</b></div>
+    <div class="stat"><span>Pendaftar Baru</span><b id="baru">—</b></div>
+    <div class="stat"><span>Diterima</span><b id="diterima">—</b></div>
+    <div class="stat"><span>Sudah Daftar Ulang</span><b id="daftarUlang">—</b></div>
+  </div>
+  <div class="card section">
+    <h2>Pendaftar berdasarkan Unit</h2>
+    <div id="unitList" class="muted">Memuat data...</div>
+  </div>
+  <div id="dashboardMessage" class="message"></div>
+  <p class="foot">Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</p>
+</section>
 </main>
+
 <script>
 const URL_ADMIN = "https://script.google.com/macros/s/AKfycbxBlpsYAtUZhp4laO2vWHKJTHfUoCadk9uLqvZiRnU5g45aUk1ifvNxj0Ab8qM3k9UwWQ/exec";
-const form = document.getElementById("loginForm");
-const button = document.getElementById("loginButton");
-const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
+function showMessage(el, text, kind){el.textContent=text;el.className="message "+kind;}
+function showLogin(){ $("dashboardView").classList.add("hidden"); $("loginView").classList.remove("hidden"); }
+function showDashboard(){ $("loginView").classList.add("hidden"); $("dashboardView").classList.remove("hidden"); }
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  message.className = "message";
-  message.textContent = "";
-  button.disabled = true;
-  button.textContent = "Memeriksa akun...";
-
-  const data = new FormData();
-  data.append("aksi", "login_admin");
-  data.append("email", document.getElementById("email").value.trim());
-  data.append("password", document.getElementById("password").value);
-
-  try {
-    const response = await fetch(URL_ADMIN, { method: "POST", body: data });
-    const result = await response.json();
-
-    if (!result.sukses || !result.token) {
-      throw new Error(result.pesan || "Email atau password tidak sesuai.");
-    }
-
-    sessionStorage.setItem("KH_PPDB_ADMIN_TOKEN", result.token);
-    sessionStorage.setItem("KH_PPDB_ADMIN_INFO", JSON.stringify(result.admin || {}));
-    document.getElementById("password").value = "";
-    message.className = "message success";
-    message.textContent = "Login berhasil. Halaman dashboard akan diaktifkan pada tahap berikutnya.";
-    button.textContent = "Login berhasil";
-  } catch (error) {
-    message.className = "message error";
-    message.textContent = "Login belum berhasil: " + error.message;
-    button.disabled = false;
-    button.textContent = "Masuk ke Panel Admin";
+async function postData(values){
+  const body=new FormData();
+  Object.keys(values).forEach(k=>body.append(k,values[k]));
+  const response=await fetch(URL_ADMIN,{method:"POST",body});
+  return await response.json();
+}
+async function loadDashboard(){
+  const token=sessionStorage.getItem("KH_PPDB_ADMIN_TOKEN");
+  if(!token){showLogin();return;}
+  try{
+    const result=await postData({aksi:"dashboard_admin",token});
+    if(!result.sukses) throw new Error(result.pesan||"Gagal memuat dashboard.");
+    $("total").textContent=result.statistik.total;
+    $("baru").textContent=result.statistik.baru;
+    $("diterima").textContent=result.statistik.diterima;
+    $("daftarUlang").textContent=result.statistik.daftarUlang;
+    $("adminInfo").textContent=(result.admin.nama||result.admin.email)+" · "+result.admin.role;
+    const list=$("unitList");list.innerHTML="";
+    if(!result.perUnit.length){list.textContent="Belum ada data pendaftar."; }
+    result.perUnit.forEach(item=>{
+      const row=document.createElement("div");row.className="unitrow";
+      const name=document.createElement("span");name.textContent=item.unit;
+      const count=document.createElement("strong");count.textContent=item.jumlah+" pendaftar";
+      row.append(name,count);list.appendChild(row);
+    });
+    showDashboard();
+  }catch(error){
+    sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");
+    sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");
+    showLogin();showMessage($("loginMessage"),"Sesi tidak dapat diverifikasi: "+error.message,"error");
   }
+}
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("loginButton");button.disabled=true;button.textContent="Memeriksa akun...";
+  $("loginMessage").className="message";
+  try{
+    const result=await postData({aksi:"login_admin",email:$("email").value.trim(),password:$("password").value});
+    if(!result.sukses||!result.token)throw new Error(result.pesan||"Email atau password salah.");
+    sessionStorage.setItem("KH_PPDB_ADMIN_TOKEN",result.token);
+    sessionStorage.setItem("KH_PPDB_ADMIN_INFO",JSON.stringify(result.admin||{}));
+    $("password").value="";
+    await loadDashboard();
+  }catch(error){showMessage($("loginMessage"),"Login belum berhasil: "+error.message,"error");}
+  finally{button.disabled=false;button.textContent="Masuk ke Panel Admin";}
 });
+$("logoutButton").addEventListener("click",async()=>{
+  const token=sessionStorage.getItem("KH_PPDB_ADMIN_TOKEN");
+  try{await postData({aksi:"logout_admin",token:token||""});}catch(e){}
+  sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");
+  sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");
+  showDashboard();showLogin();
+});
+loadDashboard();
 </script>
 </body>
 </html>

@@ -7,22 +7,27 @@
 <style>
 :root{--g:#075b38;--g2:#087b4c;--gold:#d6ad50;--bg:#f3f7f3;--text:#24352b;--muted:#6d7b72}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-button,input{font:inherit}.hidden{display:none!important}
+button,input,select{font:inherit}.hidden{display:none!important}
 header{background:var(--g);color:#fff;padding:15px 5%;display:flex;align-items:center;gap:13px;box-shadow:0 3px 12px #0002}
 header img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
 header strong{display:block;font-size:15px}header small{color:#dce9df;font-size:11px}
-main{max-width:1100px;margin:28px auto;padding:0 16px}
+main{max-width:1200px;margin:28px auto;padding:0 16px}
 .card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px #153b2410}
 .login{max-width:440px;margin:55px auto}.brand{text-align:center;margin-bottom:24px}.brand img{width:78px;height:78px;object-fit:contain}.brand h1{font-size:17px;color:var(--g);line-height:1.4}.brand p,.muted{color:var(--muted);font-size:13px}
 h2{color:var(--g);margin:0 0 8px}label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
 input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
-.btn{border:0;border-radius:8px;padding:12px 17px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:#eaf1eb;color:var(--g)}
+.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:#eaf1eb;color:var(--g)}.btn.gold{background:#a77d1b;color:white}
 .full{width:100%;margin-top:18px}.message{font-size:13px;margin-top:14px;padding:11px;border-radius:8px;display:none}.error{display:block;background:#fff0ef;color:#a32620}.ok{display:block;background:#edf8ef;color:#176236}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 14px #153b240c;border-left:4px solid var(--gold)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:29px;color:var(--g);margin-top:8px}
 .section{margin-top:22px}.unitrow{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #e8eee9;font-size:14px}
 .foot{font-size:11px;color:var(--muted);text-align:center;margin:28px 0}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:13px 16px}.card{padding:19px}}
+.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:9px;margin:17px 0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}th,td{padding:11px 9px;border-bottom:1px solid #e8eee9;text-align:left;vertical-align:top}th{background:#f2f7f2;color:var(--g)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.small{padding:7px 9px;font-size:12px}
+.detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.detailitem{padding:10px;background:#f6f9f6;border-radius:7px}.detailitem span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.detailitem strong{font-size:13px;overflow-wrap:anywhere}
+.docrow{padding:9px 0;border-bottom:1px solid #e8eee9;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:13px 16px}.card{padding:19px}.toolbar{grid-template-columns:1fr}.detailgrid{grid-template-columns:1fr}}
 @media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat b{font-size:24px}}
 </style>
 </head>
@@ -31,7 +36,6 @@ input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
   <img src="../assets/LOGO%20YPPA%20Khoirul%20-%20Huda%20png.png" alt="Logo Yayasan">
   <div><strong>ADMIN PPDB KHOIRUL HUDA</strong><small>Panel Pengelolaan Penerimaan Peserta Didik Baru</small></div>
 </header>
-
 <main>
 <section id="loginView" class="card login">
   <div class="brand">
@@ -39,13 +43,10 @@ input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
     <h1>YAYASAN PONDOK PESANTREN<br>AL-QUR'AN KHOIRUL HUDA</h1>
     <p>Cibadak – Margaluyu – Pangalengan – Bandung</p>
   </div>
-  <h2>Login Admin PPDB</h2>
-  <p class="muted">Masuk menggunakan akun admin yang telah terdaftar.</p>
+  <h2>Login Admin PPDB</h2><p class="muted">Masuk menggunakan akun admin yang telah terdaftar.</p>
   <form id="loginForm">
-    <label for="email">Email Admin</label>
-    <input id="email" type="email" autocomplete="username" required value="yppakhoirulhuda@gmail.com">
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+    <label for="email">Email Admin</label><input id="email" type="email" autocomplete="username" required value="yppakhoirulhuda@gmail.com">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
     <button id="loginButton" class="btn full" type="submit">Masuk ke Panel Admin</button>
     <div id="loginMessage" class="message"></div>
   </form>
@@ -62,75 +63,208 @@ input{width:100%;padding:13px;border:1px solid #d5e0d7;border-radius:8px}
     <div class="stat"><span>Diterima</span><b id="diterima">—</b></div>
     <div class="stat"><span>Sudah Daftar Ulang</span><b id="daftarUlang">—</b></div>
   </div>
-  <div class="card section">
-    <h2>Pendaftar berdasarkan Unit</h2>
-    <div id="unitList" class="muted">Memuat data...</div>
+  <div class="card section"><h2>Pendaftar berdasarkan Unit</h2><div id="unitList" class="muted">Memuat data...</div></div>
+
+  <div class="card section" id="pendaftarSection">
+    <div class="top">
+      <div><h2>Data Pendaftar</h2><div class="muted">Cari calon santri dan cetak formulir pendaftaran ukuran F4.</div></div>
+      <button id="refreshButton" class="btn secondary">Muat ulang</button>
+    </div>
+    <div class="toolbar">
+      <input id="searchPendaftar" type="search" placeholder="Cari nama atau nomor pendaftaran...">
+      <button id="searchButton" class="btn">Cari</button>
+      <button id="clearSearchButton" class="btn secondary">Reset</button>
+    </div>
+    <div id="listMessage" class="message"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>No.</th><th>Nomor Pendaftaran</th><th>Nama</th><th>Unit</th><th>Kelas</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="applicantRows"><tr><td colspan="7">Memuat data...</td></tr></tbody>
+      </table>
+    </div>
   </div>
-  <div id="dashboardMessage" class="message"></div>
+
+  <div class="card section hidden" id="detailSection">
+    <div class="top"><div><h2>Detail Calon Santri</h2><div class="muted" id="detailId"></div></div>
+      <div class="actions"><button id="printDetailButton" class="btn gold">Cetak Formulir F4</button><button id="closeDetailButton" class="btn secondary">Tutup Detail</button></div>
+    </div>
+    <div id="detailContent"></div>
+  </div>
   <p class="foot">Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</p>
 </section>
 </main>
 
 <script>
 const URL_ADMIN = "https://script.google.com/macros/s/AKfycbxBlpsYAtUZhp4laO2vWHKJTHfUoCadk9uLqvZiRnU5g45aUk1ifvNxj0Ab8qM3k9UwWQ/exec";
+const LOGO_URL = "../assets/LOGO%20YPPA%20Khoirul%20-%20Huda%20png.png";
 const $ = id => document.getElementById(id);
-function showMessage(el, text, kind){el.textContent=text;el.className="message "+kind;}
-function showLogin(){ $("dashboardView").classList.add("hidden"); $("loginView").classList.remove("hidden"); }
-function showDashboard(){ $("loginView").classList.add("hidden"); $("dashboardView").classList.remove("hidden"); }
+let detailAktif = null;
+let pencarianTimer = null;
 
+function showMessage(el,text,kind){el.textContent=text;el.className="message "+kind;}
+function showLogin(){$("dashboardView").classList.add("hidden");$("loginView").classList.remove("hidden");}
+function showDashboard(){$("loginView").classList.add("hidden");$("dashboardView").classList.remove("hidden");}
+function tokenAdmin(){return sessionStorage.getItem("KH_PPDB_ADMIN_TOKEN")||"";}
 async function postData(values){
-  const body=new FormData();
-  Object.keys(values).forEach(k=>body.append(k,values[k]));
+  const body=new FormData();Object.keys(values).forEach(k=>body.append(k,values[k]??""));
   const response=await fetch(URL_ADMIN,{method:"POST",body});
   return await response.json();
 }
 async function loadDashboard(){
-  const token=sessionStorage.getItem("KH_PPDB_ADMIN_TOKEN");
-  if(!token){showLogin();return;}
+  if(!tokenAdmin()){showLogin();return;}
   try{
-    const result=await postData({aksi:"dashboard_admin",token});
-    if(!result.sukses) throw new Error(result.pesan||"Gagal memuat dashboard.");
-    $("total").textContent=result.statistik.total;
-    $("baru").textContent=result.statistik.baru;
-    $("diterima").textContent=result.statistik.diterima;
-    $("daftarUlang").textContent=result.statistik.daftarUlang;
+    const result=await postData({aksi:"dashboard_admin",token:tokenAdmin()});
+    if(!result.sukses)throw new Error(result.pesan||"Gagal memuat dashboard.");
+    $("total").textContent=result.statistik.total;$("baru").textContent=result.statistik.baru;
+    $("diterima").textContent=result.statistik.diterima;$("daftarUlang").textContent=result.statistik.daftarUlang;
     $("adminInfo").textContent=(result.admin.nama||result.admin.email)+" · "+result.admin.role;
     const list=$("unitList");list.innerHTML="";
-    if(!result.perUnit.length){list.textContent="Belum ada data pendaftar."; }
-    result.perUnit.forEach(item=>{
-      const row=document.createElement("div");row.className="unitrow";
+    if(!result.perUnit.length)list.textContent="Belum ada data pendaftar.";
+    result.perUnit.forEach(item=>{const row=document.createElement("div");row.className="unitrow";
       const name=document.createElement("span");name.textContent=item.unit;
-      const count=document.createElement("strong");count.textContent=item.jumlah+" pendaftar";
-      row.append(name,count);list.appendChild(row);
-    });
+      const count=document.createElement("strong");count.textContent=item.jumlah+" pendaftar";row.append(name,count);list.appendChild(row);});
     showDashboard();
-  }catch(error){
-    sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");
-    sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");
-    showLogin();showMessage($("loginMessage"),"Sesi tidak dapat diverifikasi: "+error.message,"error");
-  }
+    await loadPendaftar("");
+  }catch(error){sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");
+    showLogin();showMessage($("loginMessage"),"Sesi tidak dapat diverifikasi: "+error.message,"error");}
 }
-$("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const button=$("loginButton");button.disabled=true;button.textContent="Memeriksa akun...";
-  $("loginMessage").className="message";
+async function loadPendaftar(query){
+  $("applicantRows").innerHTML='<tr><td colspan="7">Memuat data...</td></tr>';
+  $("listMessage").className="message";
   try{
-    const result=await postData({aksi:"login_admin",email:$("email").value.trim(),password:$("password").value});
+    const result=await postData({aksi:"daftar_pendaftar_admin",token:tokenAdmin(),pencarian:query||""});
+    if(!result.sukses)throw new Error(result.pesan||"Data pendaftar gagal dimuat.");
+    const tbody=$("applicantRows");tbody.innerHTML="";
+    if(!result.data.length){tbody.innerHTML='<tr><td colspan="7">Data pendaftar tidak ditemukan.</td></tr>';return;}
+    result.data.forEach((item,i)=>{
+      const tr=document.createElement("tr");
+      [String(i+1),item.id,item.nama,item.unit,item.kelas,item.status].forEach(value=>{
+        const td=document.createElement("td");td.textContent=value||"-";tr.appendChild(td);
+      });
+      const action=document.createElement("td");action.className="actions";
+      const detail=document.createElement("button");detail.className="btn small";detail.textContent="Lihat Detail";
+      detail.addEventListener("click",()=>lihatDetail(item.id));
+      const cetak=document.createElement("button");cetak.className="btn gold small";cetak.textContent="Cetak F4";
+      cetak.addEventListener("click",()=>cetakFormulir(item.id));
+      action.append(detail,cetak);tr.appendChild(action);tbody.appendChild(tr);
+    });
+  }catch(error){showMessage($("listMessage"),"Gagal memuat data: "+error.message,"error");}
+}
+function valueOf(obj,key){return obj&&obj[key]!=null?String(obj[key]):"";}
+function makeDetailItem(label,value){
+  const box=document.createElement("div");box.className="detailitem";
+  const span=document.createElement("span");span.textContent=label;
+  const strong=document.createElement("strong");strong.textContent=value||"-";
+  box.append(span,strong);return box;
+}
+async function lihatDetail(id){
+  $("detailSection").classList.remove("hidden");$("detailContent").textContent="Memuat detail...";
+  $("detailId").textContent=id;$("detailSection").scrollIntoView({behavior:"smooth"});
+  try{
+    const result=await postData({aksi:"detail_formulir_admin",token:tokenAdmin(),id_pendaftar:id});
+    if(!result.sukses)throw new Error(result.pesan||"Detail tidak dapat dimuat.");
+    detailAktif=result;
+    const p=result.pendaftar||{},o=result.orangTua||{},wrap=$("detailContent");wrap.innerHTML="";
+    const groups=[
+      ["Identitas Calon Santri",p,["NAMA_LENGKAP","NIK","NISN","JENIS_KELAMIN","AGAMA","TEMPAT_LAHIR","TANGGAL_LAHIR","ANAK_KE","JUMLAH_SAUDARA","ALAMAT_LENGKAP","UNIT_PENDIDIKAN","KELAS_TUJUAN","STATUS_MUKIM","TAHUN_PELAJARAN","NO_HP_PENDAFTAR","ASAL_SEKOLAH","STATUS_PENDAFTARAN"]],
+      ["Data Orang Tua / Wali",o,["NAMA_AYAH","PEKERJAAN_AYAH","NAMA_IBU","PEKERJAAN_IBU","NAMA_WALI","ALAMAT_ORANG_TUA"]]
+    ];
+    groups.forEach(([title,obj,keys])=>{
+      const h=document.createElement("h3");h.textContent=title;h.style.color="var(--g)";wrap.appendChild(h);
+      const grid=document.createElement("div");grid.className="detailgrid";
+      keys.forEach(key=>grid.appendChild(makeDetailItem(key.replaceAll("_"," "),valueOf(obj,key))));
+      wrap.appendChild(grid);
+    });
+    const h=document.createElement("h3");h.textContent="Dokumen Terunggah";h.style.color="var(--g)";wrap.appendChild(h);
+    (result.dokumen||[]).forEach(doc=>{
+      const row=document.createElement("div");row.className="docrow";
+      const link=document.createElement("a");link.href=valueOf(doc,"LINK_FILE_DRIVE");link.target="_blank";link.rel="noopener";link.textContent=valueOf(doc,"JENIS_DOKUMEN")+" — "+(valueOf(doc,"NAMA_FILE")||"Buka file");
+      row.appendChild(link);wrap.appendChild(row);
+    });
+    if(!(result.dokumen||[]).length){const no=document.createElement("p");no.className="muted";no.textContent="Belum ada dokumen tercatat.";wrap.appendChild(no);}
+  }catch(error){$("detailContent").textContent="Gagal memuat detail: "+error.message;}
+}
+function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function cetakFormulir(id){
+  try{
+    let result=detailAktif;
+    if(!result||!result.pendaftar||valueOf(result.pendaftar,"ID_PENDAFTAR")!==id){
+      result=await postData({aksi:"detail_formulir_admin",token:tokenAdmin(),id_pendaftar:id});
+      if(!result.sukses)throw new Error(result.pesan||"Data formulir gagal diambil.");
+    }
+    printFormulir(result);
+  }catch(error){alert("Formulir belum dapat dicetak: "+error.message);}
+}
+function printFormulir(result){
+  const p=result.pendaftar||{},o=result.orangTua||{},docs=result.dokumen||[];
+  const fields=(obj,items)=>items.map(([label,key])=>`<tr><td>${esc(label)}</td><td>${esc(valueOf(obj,key)||"-")}</td></tr>`).join("");
+  const docRows=docs.length?docs.map(d=>`<tr><td>${esc(valueOf(d,"JENIS_DOKUMEN"))}</td><td>${esc(valueOf(d,"NAMA_FILE"))}</td><td>${esc(valueOf(d,"STATUS_VERIFIKASI")||"Belum diverifikasi")}</td></tr>`).join(""):'<tr><td colspan="3">Belum ada dokumen tercatat</td></tr>';
+  const w=window.open("","_blank");
+  if(!w){alert("Izinkan pop-up untuk situs ini agar formulir dapat dicetak.");return;}
+  const html=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Formulir ${esc(idSafe(valueOf(p,"ID_PENDAFTAR")))}</title>
+  <style>
+  @page{size:21.6cm 33cm;margin:1.25cm}
+  *{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;font-size:10pt;margin:0}
+  .kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #b28b31;padding-bottom:10px}
+  .kop img{width:78px;height:78px;object-fit:contain}.koptext{text-align:center;flex:1}.koptext h1{font-size:15pt;margin:0 0 5px;color:#075b38}.koptext p{font-size:9pt;margin:2px}
+  h2{text-align:center;font-size:13pt;margin:13px 0 3px} .tahun{text-align:center;margin:0 0 12px;font-size:10pt}
+  .nomor{border:1px solid #777;padding:7px;margin-bottom:10px;font-weight:bold}
+  h3{font-size:10.5pt;background:#edf4ee;padding:6px;margin:11px 0 5px;color:#075b38}
+  table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:5px 6px;vertical-align:top}td:first-child{width:31%}
+  .docs td:first-child{width:32%}.statement{font-size:9pt;line-height:1.45;text-align:justify;margin:9px 0}
+  .signatures{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;text-align:center}
+  .sign{height:105px;display:flex;flex-direction:column;justify-content:space-between}
+  .sign .space{flex:1}.sign .line{padding-top:5px}
+  .receiver{width:48%;margin:15px auto 0;text-align:center}
+  .receiver .sign{height:105px}
+  .foot{margin-top:12px;text-align:center;font-size:8pt;color:#555}
+  @media screen{body{max-width:21.6cm;margin:15px auto;padding:1.25cm;box-shadow:0 0 8px #aaa}}
+  </style></head><body>
+  <div class="kop"><img src="${esc(new URL(LOGO_URL,location.href).href)}"><div class="koptext"><h1>YAYASAN PONDOK PESANTREN AL-QUR'AN KHOIRUL HUDA</h1><p>Cibadak – Margaluyu – Pangalengan – Bandung</p><p>FORMULIR PENERIMAAN PESERTA DIDIK BARU</p></div></div>
+  <h2>FORMULIR PENDAFTARAN</h2><p class="tahun">TAHUN PELAJARAN ${esc(valueOf(p,"TAHUN_PELAJARAN"))}</p>
+  <div class="nomor">NOMOR PENDAFTARAN: ${esc(valueOf(p,"ID_PENDAFTAR"))}</div>
+  <h3>A. IDENTITAS CALON SANTRI</h3><table>
+  ${fields(p,[["Nama lengkap","NAMA_LENGKAP"],["NIK","NIK"],["NISN","NISN"],["Jenis kelamin","JENIS_KELAMIN"],["Agama","AGAMA"],["Tempat lahir","TEMPAT_LAHIR"],["Tanggal lahir","TANGGAL_LAHIR"],["Anak ke","ANAK_KE"],["Jumlah saudara","JUMLAH_SAUDARA"],["Alamat lengkap","ALAMAT_LENGKAP"],["Unit pendidikan","UNIT_PENDIDIKAN"],["Kelas tujuan","KELAS_TUJUAN"],["Status tempat tinggal","STATUS_MUKIM"],["Nomor WhatsApp","NO_HP_PENDAFTAR"]])}
+  </table>
+  <h3>B. IDENTITAS ORANG TUA / WALI</h3><table>
+  ${fields(o,[["Nama ayah","NAMA_AYAH"],["Pekerjaan ayah","PEKERJAAN_AYAH"],["Nama ibu","NAMA_IBU"],["Pekerjaan ibu","PEKERJAAN_IBU"],["Nama wali","NAMA_WALI"],["Alamat orang tua/wali","ALAMAT_ORANG_TUA"]])}
+  </table>
+  <h3>C. RIWAYAT PENDIDIKAN</h3><table>
+  ${fields(p,[["Asal sekolah","ASAL_SEKOLAH"],["Tahun lulus","KETERANGAN"]])}
+  </table>
+  <h3>D. KELENGKAPAN DOKUMEN</h3><table class="docs"><tr><th>Jenis dokumen</th><th>Nama file</th><th>Status</th></tr>${docRows}</table>
+  <h3>E. PERNYATAAN</h3>
+  <p class="statement">Saya menyatakan bahwa seluruh data yang saya berikan dalam formulir pendaftaran ini adalah benar dan dapat dipertanggungjawabkan. Saya bersedia mengikuti ketentuan dan tata tertib yang berlaku di Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda.</p>
+  <div class="signatures">
+    <div class="sign"><strong>Calon Santri</strong><div class="space"></div><div class="line">(........................................)</div></div>
+    <div class="sign"><strong>Orang Tua / Wali</strong><div class="space"></div><div class="line">(........................................)</div></div>
+  </div>
+  <div class="receiver"><div class="sign"><strong>Penerima / Petugas PPDB</strong><div class="space"></div><div class="line">(........................................)</div></div></div>
+  <p class="foot">Dicetak dari Sistem PPDB Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</p>
+  <script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script>
+  </body></html>`;
+  w.document.open();w.document.write(html);w.document.close();
+}
+function idSafe(v){return String(v||"Formulir").replace(/[^\w-]/g,"_");}
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("loginButton");button.disabled=true;button.textContent="Memeriksa akun...";$("loginMessage").className="message";
+  try{const result=await postData({aksi:"login_admin",email:$("email").value.trim(),password:$("password").value});
     if(!result.sukses||!result.token)throw new Error(result.pesan||"Email atau password salah.");
-    sessionStorage.setItem("KH_PPDB_ADMIN_TOKEN",result.token);
-    sessionStorage.setItem("KH_PPDB_ADMIN_INFO",JSON.stringify(result.admin||{}));
-    $("password").value="";
-    await loadDashboard();
+    sessionStorage.setItem("KH_PPDB_ADMIN_TOKEN",result.token);sessionStorage.setItem("KH_PPDB_ADMIN_INFO",JSON.stringify(result.admin||{}));$("password").value="";await loadDashboard();
   }catch(error){showMessage($("loginMessage"),"Login belum berhasil: "+error.message,"error");}
   finally{button.disabled=false;button.textContent="Masuk ke Panel Admin";}
 });
 $("logoutButton").addEventListener("click",async()=>{
-  const token=sessionStorage.getItem("KH_PPDB_ADMIN_TOKEN");
-  try{await postData({aksi:"logout_admin",token:token||""});}catch(e){}
-  sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");
-  sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");
-  showDashboard();showLogin();
+  try{await postData({aksi:"logout_admin",token:tokenAdmin()});}catch(e){}
+  sessionStorage.removeItem("KH_PPDB_ADMIN_TOKEN");sessionStorage.removeItem("KH_PPDB_ADMIN_INFO");showDashboard();showLogin();
 });
+$("searchButton").addEventListener("click",()=>loadPendaftar($("searchPendaftar").value));
+$("clearSearchButton").addEventListener("click",()=>{$("searchPendaftar").value="";loadPendaftar("");});
+$("refreshButton").addEventListener("click",()=>loadPendaftar($("searchPendaftar").value));
+$("searchPendaftar").addEventListener("keydown",e=>{if(e.key==="Enter")loadPendaftar(e.target.value);});
+$("closeDetailButton").addEventListener("click",()=>$("detailSection").classList.add("hidden"));
+$("printDetailButton").addEventListener("click",()=>{if(detailAktif)cetakFormulir(valueOf(detailAktif.pendaftar,"ID_PENDAFTAR"));});
 loadDashboard();
 </script>
 </body>

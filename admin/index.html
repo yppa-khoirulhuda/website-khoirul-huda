@@ -175,7 +175,90 @@ async function lihatDetail(id){
       keys.forEach(key=>grid.appendChild(makeDetailItem(key.replaceAll("_"," "),valueOf(obj,key))));
       wrap.appendChild(grid);
     });
-    const h=document.createElement("h3");h.textContent="Dokumen Terunggah";h.style.color="var(--g)";wrap.appendChild(h);
+
+    const h = document.createElement("h3");
+    h.textContent = "Dokumen dan Verifikasi";
+    h.style.color = "var(--g)";
+    wrap.appendChild(h);
+
+    (result.dokumen || []).forEach(doc => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "padding:15px;margin:12px 0;background:#f6f9f6;border:1px solid #e0e9e1;border-radius:9px;";
+
+      const nama = document.createElement("strong");
+      nama.textContent = valueOf(doc, "JENIS_DOKUMEN") || "Dokumen";
+      card.appendChild(nama);
+
+      const link = document.createElement("a");
+      link.href = valueOf(doc, "LINK_FILE_DRIVE");
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Buka " + (valueOf(doc, "NAMA_FILE") || "dokumen");
+      link.style.cssText = "display:block;margin:9px 0;";
+      card.appendChild(link);
+
+      const statusLabel = document.createElement("label");
+      statusLabel.textContent = "Status Verifikasi";
+
+      const statusSelect = document.createElement("select");
+      statusSelect.style.cssText =
+        "width:100%;padding:10px;border:1px solid #d5e0d7;border-radius:7px;";
+
+      [
+        { value: "", label: "-- Pilih Status --" },
+        { value: "Valid", label: "Valid" },
+        { value: "Perlu Perbaikan", label: "Perlu Perbaikan" }
+      ].forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        statusSelect.appendChild(option);
+      });
+
+      statusSelect.value = valueOf(doc, "STATUS_VERIFIKASI");
+
+      const catatanLabel = document.createElement("label");
+      catatanLabel.textContent = "Catatan Pemeriksaan";
+
+      const catatanInput = document.createElement("textarea");
+      catatanInput.rows = 2;
+      catatanInput.value = valueOf(doc, "CATATAN");
+      catatanInput.placeholder = "Tulis catatan jika dokumen perlu diperbaiki...";
+      catatanInput.style.cssText =
+        "width:100%;padding:10px;border:1px solid #d5e0d7;border-radius:7px;";
+
+      const tombol = document.createElement("button");
+      tombol.className = "btn";
+      tombol.textContent = "Simpan Verifikasi";
+      tombol.style.marginTop = "12px";
+
+      tombol.addEventListener("click", () => {
+        simpanVerifikasiDokumen(
+          valueOf(doc, "ID_DOKUMEN"),
+          statusSelect,
+          catatanInput,
+          tombol
+        );
+      });
+
+      card.append(
+        statusLabel,
+        statusSelect,
+        catatanLabel,
+        catatanInput,
+        tombol
+      );
+
+      wrap.appendChild(card);
+    });
+
+    if (!(result.dokumen || []).length) {
+      const no = document.createElement("p");
+      no.className = "muted";
+      no.textContent = "Belum ada dokumen tercatat.";
+      wrap.appendChild(no);
+    }
     (result.dokumen||[]).forEach(doc=>{
       const row=document.createElement("div");row.className="docrow";
       const link=document.createElement("a");link.href=valueOf(doc,"LINK_FILE_DRIVE");link.target="_blank";link.rel="noopener";link.textContent=valueOf(doc,"JENIS_DOKUMEN")+" — "+(valueOf(doc,"NAMA_FILE")||"Buka file");
@@ -314,6 +397,47 @@ async function simpanStatusPendaftar() {
   } finally {
     tombol.disabled = false;
     tombol.textContent = "Simpan Status";
+  }
+}
+
+async function simpanVerifikasiDokumen(idDokumen, statusEl, catatanEl, tombol) {
+  if (!idDokumen) {
+    alert("ID dokumen tidak ditemukan.");
+    return;
+  }
+
+  if (!statusEl.value) {
+    alert("Pilih status verifikasi terlebih dahulu.");
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "Menyimpan...";
+
+  try {
+    const result = await postData({
+      aksi: "verifikasi_dokumen_admin",
+      token: tokenAdmin(),
+      id_dokumen: idDokumen,
+      status: statusEl.value,
+      catatan: catatanEl.value
+    });
+
+    if (!result.sukses) {
+      throw new Error(result.pesan || "Verifikasi gagal disimpan.");
+    }
+
+    alert("Verifikasi dokumen berhasil disimpan.");
+
+    await lihatDetail(
+      valueOf(detailAktif.pendaftar, "ID_PENDAFTAR")
+    );
+
+  } catch (error) {
+    alert("Gagal menyimpan verifikasi: " + error.message);
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "Simpan Verifikasi";
   }
 }
 

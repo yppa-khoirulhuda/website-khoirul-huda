@@ -50,6 +50,26 @@ header {
 .brand small {font-size:11px;color:#777;}
 nav {display:flex;gap:23px;align-items:center;font-size:13px;font-weight:bold;}
 nav a:hover {color:var(--green);}
+.nav-dropdown {position:relative;display:inline-flex;align-items:center;}
+.nav-dropdown > a {display:inline-flex;align-items:center;gap:6px;padding:10px 0;}
+.dropdown-menu {
+  display:none;position:absolute;top:100%;left:0;min-width:220px;
+  background:#fff;border-top:3px solid var(--gold);border-radius:0 0 9px 9px;
+  box-shadow:0 8px 22px #0000001c;padding:8px 0;z-index:200;
+}
+.dropdown-menu a {display:block;padding:9px 16px;white-space:nowrap;color:#26352c;}
+.dropdown-menu a:hover {background:#f5f7f1;color:var(--green);}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {display:block;}
+.info-section {padding:70px 6%;background:#fff;}
+.info-wrap {max-width:1100px;margin:auto;}
+.info-heading {text-align:center;margin-bottom:30px;}
+.info-heading small {color:var(--green);font-weight:bold;letter-spacing:2px;}
+.info-heading h2 {color:var(--dark);font-size:30px;margin:8px 0;}
+.info-card {background:#f8f7ef;border-left:5px solid var(--gold);padding:25px 28px;border-radius:10px;margin:16px 0;}
+.info-card h3 {color:var(--dark);margin-bottom:10px;}
+.info-card p,.info-card li {color:#59645c;line-height:1.85;}
+.info-card ul {padding-left:22px;}
 
 .hero {
   min-height: 570px;
@@ -163,6 +183,8 @@ footer p {font-size:13px;margin-top:10px;color:#dce8df;}
   header {padding:12px 5%;flex-wrap:wrap;}
   nav {width:100%;overflow-x:auto;gap:18px;padding-top:13px;}
   nav a {white-space:nowrap;}
+  .nav-dropdown {flex-shrink:0;}
+  .dropdown-menu {position:fixed;top:auto;left:5%;right:5%;min-width:0;max-height:65vh;overflow:auto;}
   .hero {min-height:500px;padding:65px 7%;}
   .hero h1 {font-size:32px;}
   .about {grid-template-columns:1fr;}
@@ -197,7 +219,17 @@ Cibadak - Margaluyu - Pangalengan - Bandung
   </div>
   <nav>
     <a href="#beranda">Beranda</a>
-    <a href="#profil">Profil</a>
+    <div class="nav-dropdown">
+      <a href="#profil" aria-haspopup="true">Profil Yayasan <span aria-hidden="true">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="#sejarah">Sejarah Yayasan</a>
+        <a href="#visi-misi">Visi dan Misi</a>
+        <a href="#pimpinan">Pendiri Yayasan</a>
+        <a href="#profil-pimpinan">Profil Pimpinan</a>
+        <a href="#legalitas">Legalitas Yayasan</a>
+        <a href="#struktur-organisasi">Struktur Organisasi</a>
+      </div>
+    </div>
     <a href="#pendidikan">Pendidikan</a>
     <a href="#program">Program</a>
     <a href="ppdb/">PPDB</a>
@@ -315,6 +347,62 @@ Cibadak - Margaluyu - Pangalengan - Bandung
   }
 }
 </style>
+
+
+<section id="visi-misi" class="info-section">
+  <div class="info-wrap">
+    <div class="info-heading">
+      <small>ARAH DAN TUJUAN YAYASAN</small>
+      <h2>Visi dan Misi</h2>
+      <p>Rumusan awal untuk ditinjau dan disahkan oleh pengurus yayasan.</p>
+    </div>
+    <div class="info-card">
+      <h3>Visi</h3>
+      <p>Terwujudnya generasi Qur’ani yang beriman, berilmu, berakhlakul karimah, mandiri, serta bermanfaat bagi agama, masyarakat, bangsa, dan negara.</p>
+    </div>
+    <div class="info-card">
+      <h3>Misi</h3>
+      <ul>
+        <li>Menyelenggarakan pendidikan Islam yang berkualitas dan berlandaskan Al-Qur’an serta nilai-nilai keislaman.</li>
+        <li>Menanamkan keimanan, ketakwaan, kedisiplinan, dan akhlakul karimah dalam kehidupan sehari-hari.</li>
+        <li>Mengembangkan kemampuan akademik, keterampilan, kreativitas, dan potensi setiap peserta didik.</li>
+        <li>Membina lingkungan pendidikan yang aman, religius, disiplin, dan peduli terhadap sesama.</li>
+        <li>Meningkatkan peran yayasan dalam dakwah, pelayanan pendidikan, dan kemanfaatan bagi masyarakat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="legalitas" class="info-section" style="background:#f8f7ef;">
+  <div class="info-wrap">
+    <div class="info-heading">
+      <small>DASAR HUKUM</small>
+      <h2>Legalitas Yayasan</h2>
+    </div>
+    <div class="info-card" style="background:#fff;">
+      <h3>Akta Notaris</h3>
+      <p>Notaris: YUYUN YULLIANTY, SH., M.Kn.</p>
+      <p>Nomor Akta: 1</p>
+      <p>Tanggal: 01 Oktober 2020</p>
+    </div>
+    <div class="info-card" style="background:#fff;">
+      <h3>Pengesahan Kementerian Hukum dan HAM</h3>
+      <p>Nomor SK: AHU-0018266.AH.01.04. Tahun 2020</p>
+    </div>
+  </div>
+</section>
+
+<section id="struktur-organisasi" class="info-section">
+  <div class="info-wrap">
+    <div class="info-heading">
+      <small>TATA KELOLA YAYASAN</small>
+      <h2>Struktur Organisasi</h2>
+    </div>
+    <div class="info-card">
+      <p>Bagan dan susunan lengkap Pembina, Pengurus, serta Pengawas Yayasan akan ditampilkan setelah data kepengurusan resmi dimasukkan dan diverifikasi.</p>
+    </div>
+  </div>
+</section>
 
 <section id="profil-pimpinan" style="padding:70px 6%;background:#fff;">
   <div style="max-width:1100px;margin:auto;display:flex;align-items:center;gap:50px;flex-wrap:wrap;">

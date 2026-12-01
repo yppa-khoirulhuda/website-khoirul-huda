@@ -490,12 +490,26 @@ form.addEventListener("submit", function(event) {
   tombol.onclick = async function() {
     tombol.disabled = true;
     tombol.textContent = "Menyiapkan dokumen...";
+  let infoTunggu = document.getElementById("infoTungguPPDB");
 
+  if (!infoTunggu) {
+    infoTunggu = document.createElement("p");
+    infoTunggu.id = "infoTungguPPDB";
+    infoTunggu.style.cssText =
+      "margin-top:12px;padding:12px;background:#f0f7f1;" +
+      "color:#075b38;border-radius:8px;font-size:13px;text-align:center;";
+
+    tombol.insertAdjacentElement("afterend", infoTunggu);
+  }
+
+  infoTunggu.textContent =
+    "⏳ Harap tunggu sampai bukti pendaftaran muncul. Jangan tutup halaman ini.";
     try {
       const dokumen = await siapkanDokumen();
       data.set("dokumen_json", JSON.stringify(dokumen));
       tombol.textContent = "Mengirim pendaftaran...";
-
+infoTunggu.textContent =
+  "⏳ Data dan dokumen sedang dikirim. Mohon tunggu sampai bukti pendaftaran muncul.";
       const response = await fetch(URL_PPDB, {
         method: "POST",
         body: data
@@ -557,7 +571,8 @@ document.getElementById("kirimWhatsApp").onclick = function() {
       tombol.textContent = "Kirim Pendaftaran";
     }
   };
-
+  infoTunggu.textContent =
+    "Pengiriman belum berhasil. Silakan periksa data dan coba kembali.";
   document.getElementById("summary").scrollIntoView({ behavior: "smooth" });
 });
 

@@ -17,6 +17,23 @@
 }
 * {box-sizing:border-box; margin:0; padding:0;}
 html {scroll-behavior:smooth;}
+  
+/* Menghindari judul tertutup menu navigasi */
+html {
+  scroll-padding-top: 100px;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Penyesuaian untuk tampilan HP */
+@media(max-width:800px) {
+  section[id] {
+    scroll-margin-top: 140px;
+  }
+}
+
 body {
   font-family:Arial, sans-serif;
   color:#26352c;

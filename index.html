@@ -20,12 +20,25 @@ html {scroll-behavior:smooth;}
   
 /* Menghindari judul tertutup menu navigasi */
 html {
-  scroll-padding-top: 100px;
+  
+/* Pengaturan posisi menu navigasi */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
+/* Hindari jarak offset bertumpuk */
 section[id] {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 0;
 }
+
+/* Tampilan HP */
+@media(max-width:800px) {
+  html {
+    scroll-padding-top: 130px;
+  }
+}
+
 
 /* Penyesuaian untuk tampilan HP */
 @media(max-width:800px) {

@@ -526,33 +526,27 @@ form.addEventListener("submit", function(event) {
       document.getElementById("summary").style.display = "none";
       document.getElementById("buktiPendaftaran").style.display = "block";
 
-      const nomorWA = ambil("whatsapp").replace(/\D/g, "");
-      let nomorTujuan = nomorWA;
-      if (nomorTujuan.startsWith("0")) nomorTujuan = "62" + nomorTujuan.slice(1);
-      else if (nomorTujuan.startsWith("8")) nomorTujuan = "62" + nomorTujuan;
+      
+const nomorTujuan = "6285196000031";
 
-      const pesanWA =
-        "Assalamu'alaikum. Saya orang tua/wali dari " + ambil("nama") +
-        ". Kami telah menyelesaikan pendaftaran PPDB Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda." +
-        "\n\nNomor Pendaftaran: " + nomorPendaftaran +
-        "\nNama: " + ambil("nama") +
-        "\nUnit: " + ambil("unit") +
-        "\nKelas: " + ambil("kelas") +
-        "\nTahun Pelajaran: " + ambil("tahun_pelajaran") +
-        "\n\nMohon informasi mengenai tahapan selanjutnya. Terima kasih.";
+const pesanWA =
+  "Assalamu'alaikum. Saya orang tua/wali dari " + ambil("nama") +
+  ". Kami telah menyelesaikan pendaftaran PPDB Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda." +
+  "\n\nNomor Pendaftaran: " + nomorPendaftaran +
+  "\nNama: " + ambil("nama") +
+  "\nUnit: " + ambil("unit") +
+  "\nKelas: " + ambil("kelas") +
+  "\nTahun Pelajaran: " + ambil("tahun_pelajaran") +
+  "\n\nMohon informasi mengenai tahapan selanjutnya. Terima kasih.";
 
-      document.getElementById("kirimWhatsApp").onclick = function() {
-        if (!nomorTujuan || nomorTujuan.length < 10 || nomorTujuan.length > 15) {
-          alert("Nomor WhatsApp orang tua tidak valid. Periksa kembali nomor yang diisi pada formulir.");
-          return;
-        }
+document.getElementById("kirimWhatsApp").onclick = function() {
+  const urlWhatsApp =
+    "https://wa.me/" + nomorTujuan +
+    "?text=" + encodeURIComponent(pesanWA);
 
-        // Buka langsung halaman pengiriman WhatsApp Web dengan nomor dan pesan.
-        const urlWhatsApp = "https://web.whatsapp.com/send?phone=" +
-          nomorTujuan + "&text=" + encodeURIComponent(pesanWA);
+  window.location.href = urlWhatsApp;
+};
 
-        window.open(urlWhatsApp, "_blank");
-      };
 
       document.getElementById("buktiPendaftaran").scrollIntoView({ behavior: "smooth" });
       tombol.remove();

@@ -157,38 +157,96 @@ function makeDetailItem(label,value){
   const strong=document.createElement("strong");strong.textContent=value||"-";
   box.append(span,strong);return box;
 }
-async function lihatDetail(id){
-  $("detailSection").classList.remove("hidden");$("detailContent").textContent="Memuat detail...";
-  $("detailId").textContent=id;$("detailSection").scrollIntoView({behavior:"smooth"});
-  try{
-    const result=await postData({aksi:"detail_formulir_admin",token:tokenAdmin(),id_pendaftar:id});
-    if(!result.sukses)throw new Error(result.pesan||"Detail tidak dapat dimuat.");
-    detailAktif=result;
-    const p=result.pendaftar||{},o=result.orangTua||{},wrap=$("detailContent");wrap.innerHTML="";
-    const groups=[
-      ["Identitas Calon Santri",p,["NAMA_LENGKAP","NIK","NISN","JENIS_KELAMIN","AGAMA","TEMPAT_LAHIR","TANGGAL_LAHIR","ANAK_KE","JUMLAH_SAUDARA","ALAMAT_LENGKAP","UNIT_PENDIDIKAN","KELAS_TUJUAN","STATUS_MUKIM","TAHUN_PELAJARAN","NO_HP_PENDAFTAR","ASAL_SEKOLAH","STATUS_PENDAFTARAN"]],
-      ["Data Orang Tua / Wali",o,["NAMA_AYAH","PEKERJAAN_AYAH","NAMA_IBU","PEKERJAAN_IBU","NAMA_WALI","ALAMAT_ORANG_TUA"]]
+
+async function lihatDetail(id) {
+  $("detailSection").classList.remove("hidden");
+  $("detailContent").textContent = "Memuat detail...";
+  $("detailId").textContent = id;
+  $("detailSection").scrollIntoView({ behavior: "smooth" });
+
+  try {
+    const result = await postData({
+      aksi: "detail_formulir_admin",
+      token: tokenAdmin(),
+      id_pendaftar: id
+    });
+
+    if (!result.sukses) {
+      throw new Error(result.pesan || "Detail tidak dapat dimuat.");
+    }
+
+    detailAktif = result;
+
+    const p = result.pendaftar || {};
+    const o = result.orangTua || {};
+    const docs = result.dokumen || [];
+    const wrap = $("detailContent");
+
+    wrap.innerHTML = "";
+
+    // IDENTITAS DAN DATA ORANG TUA
+    const groups = [
+      [
+        "Identitas Calon Santri",
+        p,
+        [
+          "NAMA_LENGKAP", "NIK", "NISN", "JENIS_KELAMIN",
+          "AGAMA", "TEMPAT_LAHIR", "TANGGAL_LAHIR",
+          "ANAK_KE", "JUMLAH_SAUDARA", "ALAMAT_LENGKAP",
+          "UNIT_PENDIDIKAN", "KELAS_TUJUAN", "STATUS_MUKIM",
+          "TAHUN_PELAJARAN", "NO_HP_PENDAFTAR",
+          "ASAL_SEKOLAH", "STATUS_PENDAFTARAN"
+        ]
+      ],
+      [
+        "Data Orang Tua / Wali",
+        o,
+        [
+          "NAMA_AYAH", "PEKERJAAN_AYAH",
+          "NAMA_IBU", "PEKERJAAN_IBU",
+          "NAMA_WALI", "ALAMAT_ORANG_TUA"
+        ]
+      ]
     ];
-    groups.forEach(([title,obj,keys])=>{
-      const h=document.createElement("h3");h.textContent=title;h.style.color="var(--g)";wrap.appendChild(h);
-      const grid=document.createElement("div");grid.className="detailgrid";
-      keys.forEach(key=>grid.appendChild(makeDetailItem(key.replaceAll("_"," "),valueOf(obj,key))));
+
+    groups.forEach(([title, obj, keys]) => {
+      const h = document.createElement("h3");
+      h.textContent = title;
+      h.style.color = "var(--g)";
+      wrap.appendChild(h);
+
+      const grid = document.createElement("div");
+      grid.className = "detailgrid";
+
+      keys.forEach(key => {
+        grid.appendChild(
+          makeDetailItem(key.replaceAll("_", " "), valueOf(obj, key))
+        );
+      });
+
       wrap.appendChild(grid);
     });
 
-    const h = document.createElement("h3");
-    h.textContent = "Dokumen dan Verifikasi";
-    h.style.color = "var(--g)";
-    wrap.appendChild(h);
+    // DOKUMEN DAN VERIFIKASI
+    const docTitle = document.createElement("h3");
+    docTitle.textContent = "Dokumen dan Verifikasi";
+    docTitle.style.color = "var(--g)";
+    wrap.appendChild(docTitle);
 
-    (result.dokumen || []).forEach(doc => {
+    if (!docs.length) {
+      const no = document.createElement("p");
+      no.className = "muted";
+      no.textContent = "Belum ada dokumen tercatat.";
+      wrap.appendChild(no);
+    }
+
+    docs.forEach(doc => {
       const card = document.createElement("div");
       card.style.cssText =
         "padding:15px;margin:12px 0;background:#f6f9f6;border:1px solid #e0e9e1;border-radius:9px;";
 
       const nama = document.createElement("strong");
       nama.textContent = valueOf(doc, "JENIS_DOKUMEN") || "Dokumen";
-      card.appendChild(nama);
 
       const link = document.createElement("a");
       link.href = valueOf(doc, "LINK_FILE_DRIVE");
@@ -196,7 +254,6 @@ async function lihatDetail(id){
       link.rel = "noopener";
       link.textContent = "Buka " + (valueOf(doc, "NAMA_FILE") || "dokumen");
       link.style.cssText = "display:block;margin:9px 0;";
-      card.appendChild(link);
 
       const statusLabel = document.createElement("label");
       statusLabel.textContent = "Status Verifikasi";
@@ -224,7 +281,8 @@ async function lihatDetail(id){
       const catatanInput = document.createElement("textarea");
       catatanInput.rows = 2;
       catatanInput.value = valueOf(doc, "CATATAN");
-      catatanInput.placeholder = "Tulis catatan jika dokumen perlu diperbaiki...";
+      catatanInput.placeholder =
+        "Tulis catatan jika dokumen perlu diperbaiki...";
       catatanInput.style.cssText =
         "width:100%;padding:10px;border:1px solid #d5e0d7;border-radius:7px;";
 
@@ -243,6 +301,8 @@ async function lihatDetail(id){
       });
 
       card.append(
+        nama,
+        link,
         statusLabel,
         statusSelect,
         catatanLabel,
@@ -253,62 +313,7 @@ async function lihatDetail(id){
       wrap.appendChild(card);
     });
 
-    if (!(result.dokumen || []).length) {
-      const no = document.createElement("p");
-      no.className = "muted";
-      no.textContent = "Belum ada dokumen tercatat.";
-      wrap.appendChild(no);
-    }
-    (result.dokumen||[]).forEach(doc=>{
-      const row=document.createElement("div");row.className="docrow";
-      const link=document.createElement("a");link.href=valueOf(doc,"LINK_FILE_DRIVE");link.target="_blank";link.rel="noopener";link.textContent=valueOf(doc,"JENIS_DOKUMEN")+" — "+(valueOf(doc,"NAMA_FILE")||"Buka file");
-      row.appendChild(link);wrap.appendChild(row);
-    });
-    if(!(result.dokumen||[]).length){const no=document.createElement("p");no.className="muted";no.textContent="Belum ada dokumen tercatat.";wrap.appendChild(no);}
-    
-const statusBox = document.createElement("div");
-statusBox.style.cssText = "margin-top:22px;padding:18px;background:#f2f7f2;border-radius:10px;";
-
-const statusTitle = document.createElement("h3");
-statusTitle.textContent = "Manajemen Status Pendaftaran";
-statusTitle.style.color = "var(--g)";
-
-const statusLabel = document.createElement("label");
-statusLabel.textContent = "Pilih Status Pendaftaran";
-statusLabel.htmlFor = "statusBaru";
-
-const statusSelect = document.createElement("select");
-statusSelect.id = "statusBaru";
-statusSelect.style.cssText = "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
-
-[
-  "Baru",
-  "Diverifikasi",
-  "Lolos Seleksi",
-  "Tidak Lolos",
-  "Diterima",
-  "Mengundurkan Diri"
-].forEach(status => {
-  const option = document.createElement("option");
-  option.value = status;
-  option.textContent = status;
-  statusSelect.appendChild(option);
-});
-
-statusSelect.value = valueOf(p, "STATUS_PENDAFTARAN") || "Baru";
-
-const saveButton = document.createElement("button");
-saveButton.id = "simpanStatusButton";
-saveButton.className = "btn";
-saveButton.style.marginTop = "12px";
-saveButton.textContent = "Simpan Status";
-saveButton.addEventListener("click", simpanStatusPendaftar);
-
-statusBox.append(statusTitle, statusLabel, statusSelect, saveButton);
-wrap.appendChild(statusBox);
-
-  }catch(error){$("detailContent").textContent="Gagal memuat detail: "+error.message;}
-  
+    // MANAJEMEN STATUS PENDAFTARAN
     const statusBox = document.createElement("div");
     statusBox.style.cssText =
       "margin-top:22px;padding:18px;background:#f2f7f2;border-radius:10px;";
@@ -319,23 +324,20 @@ wrap.appendChild(statusBox);
 
     const statusLabel = document.createElement("label");
     statusLabel.textContent = "Pilih Status Pendaftaran";
-    statusLabel.htmlFor = "statusBaru";
 
     const statusSelect = document.createElement("select");
     statusSelect.id = "statusBaru";
     statusSelect.style.cssText =
       "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
 
-    const daftarStatus = [
+    [
       "Baru",
       "Diverifikasi",
       "Lolos Seleksi",
       "Tidak Lolos",
       "Diterima",
       "Mengundurkan Diri"
-    ];
-
-    daftarStatus.forEach(status => {
+    ].forEach(status => {
       const option = document.createElement("option");
       option.value = status;
       option.textContent = status;
@@ -354,7 +356,96 @@ wrap.appendChild(statusBox);
     statusBox.append(statusTitle, statusLabel, statusSelect, saveButton);
     wrap.appendChild(statusBox);
 
+    // PROSES DAFTAR ULANG
+    const daftarUlangBox = document.createElement("div");
+    daftarUlangBox.style.cssText =
+      "margin-top:22px;padding:20px;background:#f2f7f2;border-radius:10px;border:1px solid #dce8dd;";
+
+    const judulDaftarUlang = document.createElement("h3");
+    judulDaftarUlang.textContent = "Proses Daftar Ulang";
+    judulDaftarUlang.style.color = "var(--g)";
+    daftarUlangBox.appendChild(judulDaftarUlang);
+
+    const statusTerima = valueOf(p, "STATUS_PENDAFTARAN")
+      .trim().toLowerCase();
+
+    const statusDaftarUlang = valueOf(p, "STATUS_DAFTAR_ULANG")
+      .trim().toLowerCase();
+
+    if (statusTerima !== "diterima") {
+      const info = document.createElement("p");
+      info.className = "muted";
+      info.textContent =
+        "Calon santri belum berstatus Diterima. Proses daftar ulang belum dapat dilakukan.";
+      daftarUlangBox.appendChild(info);
+
+    } else if (statusDaftarUlang === "sudah") {
+      const info = document.createElement("p");
+      info.textContent = "DAFTAR ULANG SUDAH SELESAI";
+      info.style.cssText =
+        "font-weight:bold;color:#176236;font-size:16px;";
+      daftarUlangBox.appendChild(info);
+
+      [
+        ["Tanggal Daftar Ulang", "TANGGAL_DAFTAR_ULANG"],
+        ["Jumlah Pembayaran", "JUMLAH_BAYAR_DAFTAR_ULANG"],
+        ["Keterangan", "KETERANGAN_DAFTAR_ULANG"],
+        ["Petugas", "DIVERIFIKASI_DAFTAR_ULANG"]
+      ].forEach(([label, key]) => {
+        daftarUlangBox.appendChild(
+          makeDetailItem(label, valueOf(p, key))
+        );
+      });
+
+    } else {
+      const labelJumlah = document.createElement("label");
+      labelJumlah.textContent = "Jumlah Pembayaran (Rp)";
+
+      const inputJumlah = document.createElement("input");
+      inputJumlah.id = "jumlahBayarDaftarUlang";
+      inputJumlah.type = "number";
+      inputJumlah.min = "1";
+      inputJumlah.step = "1000";
+      inputJumlah.placeholder = "Contoh: 350000";
+
+      const labelKeterangan = document.createElement("label");
+      labelKeterangan.textContent = "Keterangan Pembayaran";
+
+      const inputKeterangan = document.createElement("textarea");
+      inputKeterangan.id = "keteranganDaftarUlang";
+      inputKeterangan.rows = 3;
+      inputKeterangan.placeholder =
+        "Contoh: Pembayaran daftar ulang dan infak awal masuk.";
+      inputKeterangan.style.cssText =
+        "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
+
+      const tombol = document.createElement("button");
+      tombol.id = "prosesDaftarUlangButton";
+      tombol.className = "btn";
+      tombol.style.marginTop = "15px";
+      tombol.textContent = "Proses Daftar Ulang";
+
+      tombol.addEventListener("click", () => {
+        simpanDaftarUlang(id);
+      });
+
+      daftarUlangBox.append(
+        labelJumlah,
+        inputJumlah,
+        labelKeterangan,
+        inputKeterangan,
+        tombol
+      );
+    }
+
+    wrap.appendChild(daftarUlangBox);
+
+  } catch (error) {
+    $("detailContent").textContent =
+      "Gagal memuat detail: " + error.message;
+  }
 }
+
   
 async function simpanStatusPendaftar() {
   if (!detailAktif || !detailAktif.pendaftar) {
@@ -500,94 +591,7 @@ function printFormulir(result){
   const fields=(obj,items)=>items.map(([label,key])=>`<tr><td>${esc(label)}</td><td>${esc(valueOf(obj,key)||"-")}</td></tr>`).join("");
   const docRows=docs.length?docs.map(d=>`<tr><td>${esc(valueOf(d,"JENIS_DOKUMEN"))}</td><td>${esc(valueOf(d,"NAMA_FILE"))}</td><td>${esc(valueOf(d,"STATUS_VERIFIKASI")||"Belum diverifikasi")}</td></tr>`).join(""):'<tr><td colspan="3">Belum ada dokumen tercatat</td></tr>';
   
-    // Panel Proses Daftar Ulang
-    const daftarUlangBox = document.createElement("div");
-    daftarUlangBox.style.cssText =
-      "margin-top:25px;padding:20px;background:#f2f7f2;border-radius:10px;border:1px solid #dce8dd;";
-
-    const judulDaftarUlang = document.createElement("h3");
-    judulDaftarUlang.textContent = "Proses Daftar Ulang";
-    judulDaftarUlang.style.color = "var(--g)";
-    daftarUlangBox.appendChild(judulDaftarUlang);
-
-    const statusTerima = valueOf(p, "STATUS_PENDAFTARAN")
-      .trim().toLowerCase();
-
-    const statusDaftarUlang = valueOf(p, "STATUS_DAFTAR_ULANG")
-      .trim().toLowerCase();
-
-    if (statusTerima !== "diterima") {
-      const info = document.createElement("p");
-      info.textContent =
-        "Calon santri belum berstatus Diterima. Proses daftar ulang belum dapat dilakukan.";
-      info.className = "muted";
-      daftarUlangBox.appendChild(info);
-
-    } else if (statusDaftarUlang === "sudah") {
-      const info = document.createElement("p");
-      info.textContent = "DAFTAR ULANG SUDAH SELESAI";
-      info.style.cssText =
-        "font-weight:bold;color:#176236;font-size:16px;";
-      daftarUlangBox.appendChild(info);
-
-      [
-        ["Tanggal Daftar Ulang", "TANGGAL_DAFTAR_ULANG"],
-        ["Jumlah Pembayaran", "JUMLAH_BAYAR_DAFTAR_ULANG"],
-        ["Keterangan", "KETERANGAN_DAFTAR_ULANG"],
-        ["Petugas", "DIVERIFIKASI_DAFTAR_ULANG"]
-      ].forEach(([label, key]) => {
-        daftarUlangBox.appendChild(
-          makeDetailItem(label, valueOf(p, key))
-        );
-      });
-
-    } else {
-      const labelJumlah = document.createElement("label");
-      labelJumlah.textContent = "Jumlah Pembayaran (Rp)";
-
-      const inputJumlah = document.createElement("input");
-      inputJumlah.id = "jumlahBayarDaftarUlang";
-      inputJumlah.type = "number";
-      inputJumlah.min = "1";
-      inputJumlah.step = "1000";
-      inputJumlah.placeholder = "Contoh: 350000";
-      inputJumlah.value = valueOf(p, "JUMLAH_BAYAR_DAFTAR_ULANG");
-
-      const labelKeterangan = document.createElement("label");
-      labelKeterangan.textContent = "Keterangan Pembayaran";
-
-      const inputKeterangan = document.createElement("textarea");
-      inputKeterangan.id = "keteranganDaftarUlang";
-      inputKeterangan.rows = 3;
-      inputKeterangan.placeholder =
-        "Contoh: Pembayaran daftar ulang dan infak awal masuk.";
-      inputKeterangan.value =
-        valueOf(p, "KETERANGAN_DAFTAR_ULANG");
-
-      inputJumlah.style.width = "100%";
-      inputKeterangan.style.cssText =
-        "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
-
-      const tombol = document.createElement("button");
-      tombol.id = "prosesDaftarUlangButton";
-      tombol.className = "btn";
-      tombol.style.marginTop = "15px";
-      tombol.textContent = "Proses Daftar Ulang";
-
-      tombol.addEventListener("click", () => {
-        simpanDaftarUlang(id);
-      });
-
-      daftarUlangBox.append(
-        labelJumlah,
-        inputJumlah,
-        labelKeterangan,
-        inputKeterangan,
-        tombol
-      );
-    }
-
-    wrap.appendChild(daftarUlangBox);
+  
 
   const w=window.open("","_blank");
   if(!w){alert("Izinkan pop-up untuk situs ini agar formulir dapat dicetak.");return;}

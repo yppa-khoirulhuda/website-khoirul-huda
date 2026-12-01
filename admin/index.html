@@ -182,6 +182,48 @@ async function lihatDetail(id){
       row.appendChild(link);wrap.appendChild(row);
     });
     if(!(result.dokumen||[]).length){const no=document.createElement("p");no.className="muted";no.textContent="Belum ada dokumen tercatat.";wrap.appendChild(no);}
+    
+const statusBox = document.createElement("div");
+statusBox.style.cssText = "margin-top:22px;padding:18px;background:#f2f7f2;border-radius:10px;";
+
+const statusTitle = document.createElement("h3");
+statusTitle.textContent = "Manajemen Status Pendaftaran";
+statusTitle.style.color = "var(--g)";
+
+const statusLabel = document.createElement("label");
+statusLabel.textContent = "Pilih Status Pendaftaran";
+statusLabel.htmlFor = "statusBaru";
+
+const statusSelect = document.createElement("select");
+statusSelect.id = "statusBaru";
+statusSelect.style.cssText = "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
+
+[
+  "Baru",
+  "Diverifikasi",
+  "Lolos Seleksi",
+  "Tidak Lolos",
+  "Diterima",
+  "Mengundurkan Diri"
+].forEach(status => {
+  const option = document.createElement("option");
+  option.value = status;
+  option.textContent = status;
+  statusSelect.appendChild(option);
+});
+
+statusSelect.value = valueOf(p, "STATUS_PENDAFTARAN") || "Baru";
+
+const saveButton = document.createElement("button");
+saveButton.id = "simpanStatusButton";
+saveButton.className = "btn";
+saveButton.style.marginTop = "12px";
+saveButton.textContent = "Simpan Status";
+saveButton.addEventListener("click", simpanStatusPendaftar);
+
+statusBox.append(statusTitle, statusLabel, statusSelect, saveButton);
+wrap.appendChild(statusBox);
+
   }catch(error){$("detailContent").textContent="Gagal memuat detail: "+error.message;}
   
     const statusBox = document.createElement("div");

@@ -183,7 +183,98 @@ async function lihatDetail(id){
     });
     if(!(result.dokumen||[]).length){const no=document.createElement("p");no.className="muted";no.textContent="Belum ada dokumen tercatat.";wrap.appendChild(no);}
   }catch(error){$("detailContent").textContent="Gagal memuat detail: "+error.message;}
+  
+    const statusBox = document.createElement("div");
+    statusBox.style.cssText =
+      "margin-top:22px;padding:18px;background:#f2f7f2;border-radius:10px;";
+
+    const statusTitle = document.createElement("h3");
+    statusTitle.textContent = "Manajemen Status Pendaftaran";
+    statusTitle.style.color = "var(--g)";
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Pilih Status Pendaftaran";
+    statusLabel.htmlFor = "statusBaru";
+
+    const statusSelect = document.createElement("select");
+    statusSelect.id = "statusBaru";
+    statusSelect.style.cssText =
+      "width:100%;padding:12px;border:1px solid #d5e0d7;border-radius:8px;";
+
+    const daftarStatus = [
+      "Baru",
+      "Diverifikasi",
+      "Lolos Seleksi",
+      "Tidak Lolos",
+      "Diterima",
+      "Mengundurkan Diri"
+    ];
+
+    daftarStatus.forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = valueOf(p, "STATUS_PENDAFTARAN") || "Baru";
+
+    const saveButton = document.createElement("button");
+    saveButton.id = "simpanStatusButton";
+    saveButton.className = "btn";
+    saveButton.style.marginTop = "12px";
+    saveButton.textContent = "Simpan Status";
+    saveButton.addEventListener("click", simpanStatusPendaftar);
+
+    statusBox.append(statusTitle, statusLabel, statusSelect, saveButton);
+    wrap.appendChild(statusBox);
+
 }
+  
+async function simpanStatusPendaftar() {
+  if (!detailAktif || !detailAktif.pendaftar) {
+    alert("Detail pendaftar belum dimuat.");
+    return;
+  }
+
+  const id = valueOf(detailAktif.pendaftar, "ID_PENDAFTAR");
+  const status = $("statusBaru").value;
+  const tombol = $("simpanStatusButton");
+
+  if (!status) {
+    alert("Pilih status pendaftaran terlebih dahulu.");
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "Menyimpan...";
+
+  try {
+    const result = await postData({
+      aksi: "ubah_status_pendaftar_admin",
+      token: tokenAdmin(),
+      id_pendaftar: id,
+      status: status
+    });
+
+    if (!result.sukses) {
+      throw new Error(result.pesan || "Status gagal diperbarui.");
+    }
+
+    detailAktif.pendaftar.STATUS_PENDAFTARAN = status;
+
+    alert("Status pendaftaran berhasil diperbarui.");
+
+    await loadPendaftar($("searchPendaftar").value);
+
+  } catch (error) {
+    alert("Gagal memperbarui status: " + error.message);
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "Simpan Status";
+  }
+}
+
 function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function cetakFormulir(id){
   try{

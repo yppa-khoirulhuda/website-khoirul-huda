@@ -68,23 +68,27 @@ nav a:hover {color:var(--green2)}
   z-index:1;
 }
 .hero-photo {
-  flex:0 1 40%;
-  max-width:430px;
+  flex:0 1 48%;
+  width:48%;
+  max-width:560px;
   position:relative;
   z-index:1;
-  background:#fff;
-  padding:9px;
-  border:1px solid #ffffff70;
-  border-radius:20px;
-  box-shadow:0 18px 45px #002b1b55;
+  background:transparent;
+  padding:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  align-self:flex-end;
 }
 .hero-photo img {
   display:block;
   width:100%;
   height:auto;
-  max-height:410px;
+  max-height:590px;
   object-fit:contain;
-  border-radius:13px;
+  object-position:center bottom;
+  border-radius:0;
+  filter:drop-shadow(0 12px 22px #002b1b35);
 }
 .eyebrow {
   color:#f3d98e;font-weight:bold;letter-spacing:2px;
@@ -174,8 +178,8 @@ footer p {font-size:12px;margin-top:6px;color:#c4d5ca}
   .hero {padding:65px 0}
   .hero .container {flex-direction:column;align-items:stretch;gap:28px}
   .hero-content {max-width:100%}
-  .hero-photo {width:min(100%,430px);max-width:430px;margin:0 auto}
-  .hero-photo img {max-height:330px}
+  .hero-photo {width:min(100%,480px);max-width:480px;margin:0 auto}
+  .hero-photo img {max-height:420px}
   .hero p {font-size:14px}
   .info-grid {grid-template-columns:1fr;gap:12px}
   section {padding:52px 0}
@@ -240,7 +244,7 @@ footer p {font-size:12px;margin-top:6px;color:#c4d5ca}
     </div>
     <div class="hero-photo">
       <img
-        src="../assets/PHOTO%20SANTRI.webp.png"
+        src="../assets/photo_santri_beranda_ppdb.png"
         alt="Santri dan peserta didik Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda">
     </div>
   </div>

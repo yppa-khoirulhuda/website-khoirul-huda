@@ -8,6 +8,17 @@
 <title>Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</title>
 
 <style>
+  /* Menghindari judul tertutup header saat submenu diklik */
+section[id] {
+  scroll-margin-top: 120px;
+}
+
+/* Penyesuaian untuk layar HP */
+@media (max-width: 800px) {
+  section[id] {
+    scroll-margin-top: 140px;
+  }
+}
 :root {
   --green:#08783d;
   --dark:#064d2b;

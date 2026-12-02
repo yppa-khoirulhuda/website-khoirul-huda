@@ -8,18 +8,7 @@
 <title>Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda</title>
 
 <style>
-  /* Menghindari judul tertutup header saat submenu diklik */
-section[id] {
-  scroll-margin-top: 50px;
-}
-
-/* Penyesuaian untuk layar HP */
-@media (max-width: 800px) {
-  section[id] {
-    scroll-margin-top: 140px;
-  }
-}
-:root {
+  :root {
   --green:#08783d;
   --dark:#064d2b;
   --gold:#d9ae32;
@@ -27,37 +16,10 @@ section[id] {
   --white:#ffffff;
 }
 * {box-sizing:border-box; margin:0; padding:0;}
-html {scroll-behavior:smooth;}
-  
-/* Menghindari judul tertutup menu navigasi */
 html {
-  
-/* Pengaturan posisi menu navigasi */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 140px;
+  scroll-behavior:smooth;
+  scroll-padding-top:160px;
 }
-
-/* Hindari jarak offset bertumpuk */
-section[id] {
-  scroll-margin-top: 0;
-}
-
-/* Tampilan HP */
-@media(max-width:800px) {
-  html {
-    scroll-padding-top: 130px;
-  }
-}
-
-
-/* Penyesuaian untuk tampilan HP */
-@media(max-width:800px) {
-  section[id] {
-    scroll-margin-top: 140px;
-  }
-}
-
 body {
   font-family:Arial, sans-serif;
   color:#26352c;
@@ -75,6 +37,20 @@ header {
   z-index:100;
   box-shadow:0 2px 12px #00000012;
 }
+
+/* Jarak aman untuk semua tujuan tautan menu agar judul tidak tertutup header */
+main section[id],
+section[id] {
+  scroll-margin-top:160px;
+}
+@media(max-width:800px) {
+  html { scroll-padding-top:190px; }
+  main section[id],
+  section[id] {
+    scroll-margin-top:190px;
+  }
+}
+
 .brand {display:flex;align-items:center;gap:12px;}
 .logo {
   width:55px;height:55px;
@@ -781,6 +757,37 @@ box-shadow:0 4px 12px rgba(0,0,0,0.25);">
   <p>Cibadak - Pangalengan - Bandung</p>
   <p>© 2026 Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda. Hak Cipta Dilindungi.</p>
 </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const header = document.querySelector('header');
+  const internalLinks = document.querySelectorAll(
+    'header nav a[href^="#"], a.btn[href^="#"]'
+  );
+
+  internalLinks.forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      const targetId = link.getAttribute('href');
+      const target = document.querySelector(targetId);
+      if (!target) return;
+
+      event.preventDefault();
+
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      const extraSpace = 18;
+      const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
+      const destination = Math.max(0, targetTop - headerHeight - extraSpace);
+
+      history.pushState(null, '', targetId);
+      window.scrollTo({
+        top: destination,
+        behavior: 'smooth'
+      });
+    });
+  });
+});
+</script>
+
 </body>
 </html>
 

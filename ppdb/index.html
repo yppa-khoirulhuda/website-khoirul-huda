@@ -84,6 +84,26 @@ nav a:hover {color:var(--green2)}
 .info-grid strong {display:block;color:var(--green);font-size:14px}
 .info-grid span {font-size:12px;color:#777}
 section {padding:70px 0}
+
+/* Jarak aman ketika menu Beranda/PPDB menuju bagian halaman */
+html {
+  scroll-padding-top:110px;
+}
+section[id],
+footer[id],
+.hero[id] {
+  scroll-margin-top:110px;
+}
+@media(max-width:760px) {
+  html {
+    scroll-padding-top:135px;
+  }
+  section[id],
+  footer[id],
+  .hero[id] {
+    scroll-margin-top:135px;
+  }
+}
 .section-title {text-align:center;margin-bottom:38px}
 .section-title small {color:#a27b27;font-weight:bold;letter-spacing:2px}
 .section-title h2 {font-size:30px;color:var(--green);margin:7px 0}
@@ -328,7 +348,48 @@ footer p {font-size:12px;margin-top:6px;color:#c4d5ca}
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/*
+  Navigasi anchor dengan offset dinamis:
+  tinggi header dihitung langsung agar judul tujuan tidak tertutup,
+  baik pada desktop maupun saat menu membungkus di layar HP.
+*/
+document.addEventListener("click", function (event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+
+  const targetId = link.getAttribute("href");
+  if (!targetId || targetId === "#") return;
+
+  const target = document.querySelector(targetId);
+  if (!target) return;
+
+  event.preventDefault();
+
+  const header = document.querySelector("header");
+  const headerHeight = header
+    ? Math.ceil(header.getBoundingClientRect().height)
+    : 0;
+
+  const extraSpace = 18;
+  const targetPosition =
+    target.getBoundingClientRect().top + window.pageYOffset;
+  const destination = Math.max(
+    0,
+    targetPosition - headerHeight - extraSpace
+  );
+
+  if (history.pushState) {
+    history.pushState(null, "", targetId);
+  } else {
+    window.location.hash = targetId;
+  }
+
+  window.scrollTo({
+    top: destination,
+    behavior: "smooth"
+  });
+});
 </script>
 </body>
 </html>
-

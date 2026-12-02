@@ -33,10 +33,11 @@ header {
   min-height:76px;display:flex;align-items:center;
   justify-content:space-between;gap:20px;
 }
-.brand {display:flex;align-items:center;gap:12px}
-.brand img {width:52px;height:52px;object-fit:contain}
-.brand strong {display:block;color:var(--green);font-size:15px}
-.brand small {display:block;color:#777;font-size:11px}
+.brand {display:flex;align-items:center;gap:16px;flex-shrink:0;min-width:0}
+.brand img {width:78px;height:78px;object-fit:contain;flex:0 0 auto}
+.brand-text {display:block;line-height:1.35;min-width:0}
+.brand strong {display:block;color:var(--green);font-size:22px;font-weight:800;letter-spacing:.1px;white-space:nowrap}
+.brand small {display:block;color:#777;font-size:16px;font-weight:400;letter-spacing:0;margin-top:3px}
 nav {display:flex;align-items:center;gap:23px;font-size:13px}
 nav a:hover {color:var(--green2)}
 .btn {
@@ -172,9 +173,10 @@ footer p {font-size:12px;margin-top:6px;color:#c4d5ca}
   .nav {padding:12px 0;align-items:flex-start}
   nav {gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:11px}
   nav a:nth-child(2),nav a:nth-child(3) {display:none}
-  .brand img {width:42px;height:42px}
-  .brand strong {font-size:12px}
-  .brand small {font-size:9px}
+  .brand img {width:48px;height:48px}
+  .brand {gap:9px;max-width:100%}
+  .brand strong {font-size:12px;white-space:normal}
+  .brand small {font-size:10px}
   .hero {padding:65px 0}
   .hero .container {flex-direction:column;align-items:stretch;gap:28px}
   .hero-content {max-width:100%}
@@ -203,9 +205,9 @@ footer p {font-size:12px;margin-top:6px;color:#c4d5ca}
     <a href="#beranda" class="brand">
       <img src="../assets/LOGO%20YPPA%20Khoirul%20-%20Huda%20png.png"
      alt="Logo Yayasan Pondok Pesantren Al-Qur'an Khoirul Huda">
-      <span>
-        <strong>KHOIRUL HUDA</strong>
-        <small>Yayasan Pondok Pesantren Al-Qur'an</small>
+      <span class="brand-text">
+        <strong>Yayasan Pondok Pesantren Al-Qur'an Khoirul - Huda</strong>
+        <small>Cibadak - Margaluyu - Pangalengan - Bandung</small>
       </span>
     </a>
     <nav>
